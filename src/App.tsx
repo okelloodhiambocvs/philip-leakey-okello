@@ -133,7 +133,7 @@ export default function App() {
       id: "biography",
       kicker: "Executive Biography",
       title: "Full Career Journey & Public Service",
-      desc: "Detailed biography spanning NGO Coordination Board financial leadership, Hazina Sacco board stewardship, and progression to Director General / CEO of PSRA.",
+      desc: "Detailed biography spanning Hazina Sacco board stewardship and progressive executive leadership up to Director General / CEO of PSRA.",
       image: "/assets/aistudio/image_6a7591a6.png",
       cta: "Read Full Biography",
     },
@@ -195,7 +195,7 @@ export default function App() {
             >
               <About mode="home" />
               <VisionMissionValues />
-              <Timeline showJourneySummary={true} />
+              <Timeline mode="home" onNavigate={handleNavigate} />
 
               <section id="dossiers" className="scroll-mt-32 pt-4">
                 <div className="mb-8">
@@ -223,7 +223,7 @@ export default function App() {
                             src={card.image}
                             alt={card.title}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                            className="w-full h-full object-cover object-top img-sharp group-hover:scale-[1.03] transition-transform duration-500"
                           />
                         </div>
                         <div>
@@ -271,7 +271,7 @@ export default function App() {
               ]}
             >
               <About mode="full-bio" />
-              <Timeline showJourneySummary={false} />
+              <Timeline mode="full" showJourneySummary={false} />
               <MediaGallery />
             </SidebarPageShell>
           </div>
@@ -282,7 +282,7 @@ export default function App() {
           <div key="timeline-page">
             <PageBanner
               title="Executive Career Timeline"
-              subtitle="A chronological record of public financial administration, cooperative board governance, and national regulatory leadership from 2013 to the present."
+              subtitle="A chronological record of cooperative board governance and national regulatory leadership up to the present."
               bgImage="/assets/aistudio/image_40d0235d.png"
               onNavigateHome={() => handleNavigate("home")}
             />
@@ -296,7 +296,7 @@ export default function App() {
                 { id: "media-gallery", label: "Public Engagements & Press Gallery" },
               ]}
             >
-              <Timeline showJourneySummary={true} />
+              <Timeline mode="full" showJourneySummary={true} />
               <MediaGallery />
             </SidebarPageShell>
           </div>
@@ -360,7 +360,7 @@ export default function App() {
                       Curriculum Vitae &amp; LinkedIn Profile (PDF)
                     </h3>
                     <p className="text-sm text-[#2D3748] dark:text-slate-300 max-w-lg leading-relaxed font-sans">
-                      Preview my interactive Curriculum Vitae or download my verified executive LinkedIn profile PDF detailing roles at PSRA, Hazina Sacco, and the NGO Coordination Board.
+                      Preview my interactive Curriculum Vitae or download my verified executive LinkedIn profile PDF detailing executive leadership at PSRA and Hazina Sacco.
                     </p>
                   </div>
 
@@ -557,28 +557,28 @@ export default function App() {
         {isExportDocsOpen && <ExportDocs onClose={() => setIsExportDocsOpen(false)} />}
       </AnimatePresence>
 
-      {/* Bottom-Right Floating Frosted Control Cluster: Icon-Only Theme Toggle + Icon-Only Back-to-Top */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-white/85 dark:bg-[#041B42]/85 backdrop-blur-xl p-1.5 shadow-xl print:hidden">
+      {/* Minimal Transparent Floating Controls: Small Icon-Only Theme Toggle + Back-to-Top (No Background Blocking) */}
+      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 print:hidden">
         <button
           onClick={() => setIsDarkMode(!isDarkMode)}
-          className="w-10 h-10 text-[#062457] dark:text-white hover:text-[#F26D00] dark:hover:text-[#FF851B] transition-colors flex items-center justify-center cursor-pointer"
+          className="w-7 h-7 text-[#062457] dark:text-white hover:text-[#F26D00] dark:hover:text-[#FF851B] transition-colors flex items-center justify-center cursor-pointer"
           aria-label={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
-            <Sun className="w-5 h-5 text-[#FF851B]" />
+            <Sun className="w-4 h-4 text-[#FF851B]" />
           ) : (
-            <Moon className="w-5 h-5 text-[#062457]" />
+            <Moon className="w-4 h-4 text-[#062457]" />
           )}
         </button>
 
         <button
           onClick={scrollToTop}
-          className="w-10 h-10 bg-[#062457] dark:bg-[#F26D00] text-white hover:bg-[#F26D00] dark:hover:bg-[#D45B00] transition-colors flex items-center justify-center cursor-pointer"
+          className="w-7 h-7 text-[#062457] dark:text-white hover:text-[#F26D00] dark:hover:text-[#FF851B] transition-colors flex items-center justify-center cursor-pointer"
           aria-label="Back to Top"
           title="Back to Top"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4" />
         </button>
       </div>
     </div>

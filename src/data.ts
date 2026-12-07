@@ -78,29 +78,22 @@ export const biographyNarrative = {
   intro:
     "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining deep expertise in finance, regulatory compliance, and operational leadership, backed by ACCA and IIAK credentials and ongoing doctoral research in Business Management (Finance) at Moi University, I lead national policy reforms, strengthen governance frameworks, and deliver sustainable organizational impact across multi-billion-shilling portfolios.",
   fullBioParagraphs: [
-    "Based in Nairobi County, Kenya, my career spans public financial management, cooperative board stewardship, and national security regulation. Educated with an honours Bachelor of Science in Accounting and Business Management from Oxford Brookes University (2010 to 2014) and a Master of Business Administration in Accounting from Moi University (2017 to 2023), I am currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University.",
-    "I entered public sector financial administration in March 2013 at the Non-Governmental Organization (NGO) Coordination Board, rising from Assistant Accountant to Accountant by August 2018. Managing annual budgets exceeding KSh 500 million under IPSAS and statutory cycles, I automated financial reporting to shorten month-end close by 10 business days, accelerated supplier settlements by 12 business days, supported donor negotiations, and served on the taskforce operationalizing the Public Benefit Organization Act 2013.",
-    "In parallel, from April 2016 to February 2023, I served as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, guiding corporate governance, risk controls, and external audit execution for an institution overseeing more than KSh 10 billion in assets across 10 core branches. During this board tenure, we delivered KSh 50 million in structured two-year cost savings and earned regulatory benchmark recognition under SASRA.",
-    "Since joining the Private Security Regulatory Authority (PSRA) in 2019, I have advanced through four executive mandates over seven years: Head of Accounts and Finance (2019 to April 2023), Director of Corporate Services & Head of Accounts and Finance (May 2023 to June 2024), Acting Chief Executive Officer (July 2024 to May 2025), and currently substantive Director General / Chief Executive Officer from May 2025. Today I serve as Accounting Officer for an annual budget exceeding KSh 1.2 billion and Secretary to the Board of Management, overseeing the Private Security Regulations 2024 across over 3,000 licensed providers nationwide.",
+    "Based in Nairobi County, Kenya, my career spans over a decade of public financial management, cooperative board stewardship, and national security regulation. Educated with an honours Bachelor of Science in Accounting and Business Management from Oxford Brookes University (2010 to 2014) and a Master of Business Administration in Accounting from Moi University (2017 to 2023), I am currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University.",
+    "From April 2016 to February 2023, I served as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, guiding corporate governance, enterprise risk controls, and external audit execution for a leading financial cooperative overseeing significant member assets across 10 core branches. During this board tenure, we delivered structured multi-year cost reductions and earned regulatory benchmark recognition under SASRA.",
+    "Since joining the Private Security Regulatory Authority (PSRA) in 2019, I have advanced through four progressive executive mandates: Head of Accounts and Finance (2019 to April 2023), Director of Corporate Services & Head of Accounts and Finance (May 2023 to June 2024), Acting Chief Executive Officer (July 2024 to May 2025), and currently substantive Director General / Chief Executive Officer from May 2025. Today I serve as Accounting Officer and Secretary to the Board of Management, overseeing national regulatory alignment with the Private Security Regulations 2024 across Kenya.",
   ],
   journey: [
-    {
-      phase: "Financial Oversight & Resource Optimization (2013 to 2018)",
-      title: "NGO Coordination Board: Assistant Accountant to Accountant",
-      description:
-        "My public-sector finance foundation was forged at the Non-Governmental Organization (NGO) Coordination Board in Nairobi, where I rose from Assistant Accountant to Accountant managing annual budgeting processes exceeding KSh 500 million under IPSAS and government reporting cycles. I engineered automated financial management systems that cut month-end closing timelines by 10 business days, improved supplier payment workflows by 12 business days, supported high-level donor funding negotiations, and served on the multi-stakeholder taskforce implementing the Public Benefit Organization Act 2013.",
-    },
     {
       phase: "Board Governance, Audit & Cooperative Resilience (2016 to 2023)",
       title: "Non-Executive Director & Audit Committee Chair, Hazina Sacco Society Ltd",
       description:
-        "Alongside my regulatory work, I served for nearly seven years as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, overseeing governance, risk management, and audit controls for a financial institution managing over KSh 10 billion in assets across 10 core branches. Together with the Board, I guided financial restructuring that delivered KSh 50 million in cost reductions over two years, championed SASRA compliance reforms, and co-developed human resource succession frameworks.",
+        "I served for nearly seven years as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, guiding corporate governance, risk management, and internal audit controls across 10 branches while championing SASRA compliance reforms and board succession frameworks.",
     },
     {
       phase: "Institutional Transformation & Executive Mandate (2019 to Present)",
       title: "Head of Finance & Corporate Services to Director General / CEO, PSRA",
       description:
-        "Across seven progressive years at the Private Security Regulatory Authority (PSRA), I advanced from Head of Accounts and Finance (managing KSh 800M+ budgets and treasury controls), to Director of Corporate Services (leading 150+ staff across Finance, ICT, Procurement, HR, and Communications and serving on the Technical Working Group on Private Security Regulations 2024), to Acting CEO (leading five-county public engagement forums and closing 40+ audit gaps), and today serve as substantive Director General / Chief Executive Officer overseeing over 3,000 licensed providers and an annual budget exceeding KSh 1.2 billion.",
+        "Across seven progressive years at the Private Security Regulatory Authority (PSRA), I advanced from Head of Accounts and Finance to Director of Corporate Services, Acting Chief Executive Officer, and substantive Director General / Chief Executive Officer overseeing institutional governance, public finance controls, and national regulatory implementation.",
     },
   ],
   legacyQuote:
@@ -114,12 +107,12 @@ export const careerTimeline: TimelineEvent[] = [
     organization: "Private Security Regulatory Authority (PSRA)",
     period: "May 2025 to Present",
     description:
-      "Serving as Accounting Officer and Secretary to the Board of Management, leading national policies and strategic frameworks aligned with the Private Security Regulations 2024 across more than 3,000 licensed private security service providers nationwide.",
+      "Serving as Accounting Officer and Secretary to the Board of Management, leading national policies and strategic frameworks aligned with the Private Security Regulations 2024 across Kenya's licensed private security sector.",
     keyImpacts: [
-      "Leading the comprehensive development, implementation, and continuous review of national policies aligned with Private Security Regulations 2024 across 3,000+ licensed providers.",
-      "Managing an annual operational budget exceeding KSh 1.2 billion as Accounting Officer, enforcing PFM Act controls and resource accountability across five critical departments.",
-      "Overseeing governance processes as Secretary to the Board of Management, facilitating strategic sessions and maintaining records for over 20 formal annual board engagements.",
-      "Guiding and mentoring 100+ personnel while spearheading performance contracting, KPI alignment, and multi-agency collaborations with law enforcement and national security organs.",
+      "Leading the comprehensive development, implementation, and continuous review of national policies aligned with Private Security Regulations 2024.",
+      "Directing financial oversight as Accounting Officer, enforcing PFM Act controls and resource accountability across five critical departments.",
+      "Overseeing governance processes as Secretary to the Board of Management, facilitating strategic sessions and board engagements.",
+      "Guiding personnel and spearheading performance contracting, KPI alignment, and multi-agency collaborations with law enforcement and national security organs.",
     ],
   },
   {
@@ -128,11 +121,11 @@ export const careerTimeline: TimelineEvent[] = [
     organization: "Private Security Regulatory Authority (PSRA)",
     period: "July 2024 to May 2025",
     description:
-      "Spearheaded comprehensive transformation of internal systems, modernized regulatory frameworks, and directed end-to-end statutory budget submissions exceeding KSh 1 billion while expanding nationwide stakeholder participation.",
+      "Spearheaded comprehensive transformation of internal systems, modernized regulatory frameworks, and directed statutory budget submissions while expanding nationwide stakeholder participation.",
     keyImpacts: [
-      "Oversaw end-to-end preparation of annual budget proposals and statutory submissions exceeding KSh 1 billion in strict compliance with Public Financial Management regulations.",
-      "Designed and facilitated large-scale public engagement forums across five counties to strengthen policy acceptance, regulatory transparency, and stakeholder trust.",
-      "Championed risk-based regulatory audits and monitoring tools that closed over 40 procedural and compliance gaps across operational departments.",
+      "Oversaw end-to-end preparation of annual budget proposals and statutory submissions in strict compliance with Public Financial Management regulations.",
+      "Designed and facilitated large-scale public engagement forums across counties to strengthen policy acceptance, regulatory transparency, and stakeholder trust.",
+      "Championed risk-based regulatory audits and monitoring tools that resolved procedural and compliance gaps across operational departments.",
       "Supervised cross-functional teams across ICT, HR, Finance, and Procurement and directed quarterly board reporting aligned with executive oversight protocols.",
     ],
   },
@@ -142,7 +135,7 @@ export const careerTimeline: TimelineEvent[] = [
     organization: "Private Security Regulatory Authority (PSRA)",
     period: "May 2023 to June 2024",
     description:
-      "Led integrated operations across Finance, ICT, Procurement, Human Resources, and Communications for a workforce exceeding 150 staff, while helping architect the Private Security Regulations 2024.",
+      "Led integrated operations across Finance, ICT, Procurement, Human Resources, and Communications while helping architect the Private Security Regulations 2024.",
     keyImpacts: [
       "Key member of the Technical Working Group on Private Security Regulations 2024, designing actionable policies that bridged critical legal and operational enforcement gaps.",
       "Directed financial policy reforms and internal audit strengthening that eliminated audit exceptions and ensured full compliance with the PFM Act.",
@@ -156,9 +149,9 @@ export const careerTimeline: TimelineEvent[] = [
     organization: "Private Security Regulatory Authority (PSRA)",
     period: "2019 to April 2023",
     description:
-      "Designed and implemented PSRA's integrated financial control framework, directing annual budgets exceeding KSh 800 million, quarterly internal audits, and inter-agency fiscal coordination.",
+      "Designed and implemented PSRA's integrated financial control framework, directing annual budgets, quarterly internal audits, and inter-agency fiscal coordination.",
     keyImpacts: [
-      "Directed preparation and management of annual budgets exceeding KSh 800 million aligned with National Treasury fiscal frameworks and multi-year strategic planning.",
+      "Directed preparation and management of annual budgets aligned with National Treasury fiscal frameworks and multi-year strategic planning.",
       "Introduced cost management and operational efficiency reforms yielding measurable departmental savings through rigorous expenditure analysis and forecasting.",
       "Maintained strategic partnerships with the National Treasury, law enforcement, and security agencies to strengthen PSRA's financial credibility.",
       "Developed and delivered targeted capacity-building programs on IPSAS and financial compliance across PSRA departments.",
@@ -170,38 +163,12 @@ export const careerTimeline: TimelineEvent[] = [
     organization: "Hazina Sacco Society Limited",
     period: "April 2016 to February 2023",
     description:
-      "Oversaw comprehensive governance, risk management, and audit functions for a premier cooperative financial institution managing over KSh 10 billion in assets across 10 core branches.",
+      "Oversaw comprehensive governance, risk management, and audit functions for a premier cooperative financial institution across 10 core branches.",
     keyImpacts: [
       "Served as Chair of the Audit and Risk Committee, overseeing internal controls, enterprise risk assessments, and coordination with external auditors.",
-      "Guided financial restructuring strategies that achieved KSh 50 million in cost reductions over two years while sustaining service quality across 10 branches.",
+      "Guided financial restructuring strategies that achieved sustained cost reductions while maintaining service quality across 10 branches.",
       "Championed SASRA regulatory compliance reforms that positioned Hazina Sacco as a benchmark cooperative for audit outcomes and governance.",
       "Co-developed HR succession planning and digital finance partnerships expanding financial inclusion for civil service members.",
-    ],
-  },
-  {
-    id: "role-ngo-acc",
-    role: "Accountant",
-    organization: "Non-Governmental Organization (NGO) Coordination Board",
-    period: "May 2015 to August 2018",
-    description:
-      "Managed annual budgeting processes exceeding KSh 500 million, automated IPSAS-compliant financial reporting, and supported implementation of the Public Benefit Organization Act 2013.",
-    keyImpacts: [
-      "Designed and maintained automated financial management systems that reduced month-end closing timelines by 10 business days.",
-      "Participated in the multi-stakeholder taskforce implementing the Public Benefit Organization (PBO) Act 2013, aligning fiscal allocations with statutory mandates.",
-      "Supported senior leadership in donor funding negotiations with audit-ready financial statements and variance analyses.",
-    ],
-  },
-  {
-    id: "role-ngo-asst",
-    role: "Assistant Accountant",
-    organization: "Non-Governmental Organization (NGO) Coordination Board",
-    period: "March 2013 to April 2015",
-    description:
-      "Executed monthly account reconciliations, statutory tax filings, financial system data migrations, and mentorship of junior accounting personnel.",
-    keyImpacts: [
-      "Implemented monthly reconciliation workflows that resolved legacy balances and improved supplier payment timelines by an average of 12 business days.",
-      "Coordinated end-to-end data migration during financial system upgrades with zero operational disruption and strict audit-trail integrity.",
-      "Collaborated cross-functionally to revamp budget tracking tools and mentor junior finance staff on statutory compliance.",
     ],
   },
 ];
@@ -466,7 +433,7 @@ export const siteSearchIndex: SearchIndexItem[] = [
     id: "search-biography",
     title: "Full Executive Biography",
     category: "About Us · Biography",
-    snippet: "Career journey from Oxford Brookes University and Moi University to NGO Coordination Board, Hazina Sacco, and PSRA CEO.",
+    snippet: "Career journey from Oxford Brookes University and Moi University to Hazina Sacco board leadership and PSRA Director General / CEO.",
     page: "biography",
     anchor: "overview",
   },
@@ -474,7 +441,7 @@ export const siteSearchIndex: SearchIndexItem[] = [
     id: "search-timeline",
     title: "Executive Career Timeline & Milestones",
     category: "Timeline",
-    snippet: "Chronological mandates across PSRA (2019 to Present), Hazina Sacco Non-Executive Director (2016 to 2023), and NGO Coordination Board (2013 to 2018).",
+    snippet: "Chronological mandates across PSRA (2019 to Present) and Hazina Sacco Non-Executive Director (2016 to 2023).",
     page: "timeline",
     anchor: "timeline",
   },

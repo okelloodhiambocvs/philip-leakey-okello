@@ -96,7 +96,7 @@ export default function MediaGallery() {
                   src={item.imageUrl}
                   alt={item.title}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top img-sharp"
                 />
               </div>
               <figcaption className="pt-4">

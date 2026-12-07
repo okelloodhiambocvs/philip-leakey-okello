@@ -29,14 +29,16 @@ export function PageBanner({
 }: PageBannerProps) {
   return (
     <section className="bg-[#041B42] text-white overflow-hidden">
-      {/* Unobstructed Full-Width Sub-Page Photography (Zero Dark Scrim or Text Overlaid on Image) */}
-      <div className="w-full h-[280px] sm:h-[360px] md:h-[440px] lg:h-[480px] bg-[#041B42] overflow-hidden">
-        <img
-          src={bgImage}
-          alt={title}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[center_18%]"
-        />
+      {/* Unobstructed Contained Sub-Page Photography (Zero Head Crop & Zero Upscale Blur) */}
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-5 md:pt-7">
+        <div className="aspect-[16/9] max-h-[540px] w-full bg-[#041B42] overflow-hidden">
+          <img
+            src={bgImage}
+            alt={title}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-top img-sharp"
+          />
+        </div>
       </div>
 
       {/* Crisp Brand Navy Page Header Band Directly Beneath Photograph */}

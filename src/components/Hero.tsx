@@ -15,18 +15,20 @@ export default function Hero({ onOpenCv, onNavigate }: HeroProps) {
 
   return (
     <section id="hero-section" className="bg-[#041B42] text-white overflow-hidden">
-      {/* Unobstructed Full-Width Editorial Photography (Obama Library Layout) */}
-      <div className="w-full h-[320px] sm:h-[420px] md:h-[520px] lg:h-[560px] bg-[#041B42] overflow-hidden">
-        <img
-          src="/assets/aistudio/image_a1d90ad6.png"
-          alt="Philip Leakey Okello alongside Principal Secretary Raymond Omollo during an official executive engagement in Nairobi"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[center_18%]"
-        />
+      {/* Contained Native-Aspect Photography (Zero Desktop Head Crop & Zero Upscale Blur) */}
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-5 md:pt-7">
+        <div className="aspect-[16/10] w-full bg-[#041B42] overflow-hidden">
+          <img
+            src="/assets/aistudio/image_a1d90ad6.png"
+            alt="Philip Leakey Okello alongside Principal Secretary Raymond Omollo during an official executive engagement in Nairobi"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-top img-sharp"
+          />
+        </div>
       </div>
 
       {/* Clean Brand Navy Title Band Directly Beneath Photograph */}
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-12">
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-10">
         <div className="max-w-4xl">
           <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-white mb-3 leading-[1.08] text-balance">
             {t("heroTitle")}

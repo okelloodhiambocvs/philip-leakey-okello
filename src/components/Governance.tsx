@@ -40,7 +40,7 @@ export default function Governance({ showPhotoLead = true }: GovernanceProps) {
                   src="/assets/aistudio/image_713c9b56.png"
                   alt="Philip Leakey Okello addressing a board governance and regulatory policy committee in Nairobi"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top img-sharp"
                 />
               </div>
               <figcaption className="pt-3 text-xs font-serif italic text-[#4A5568] dark:text-slate-300 leading-relaxed">

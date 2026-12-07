@@ -49,3 +49,9 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #F26D00;
 }
+
+.img-sharp {
+  filter: url(#photo-sharpen) contrast(1.04) saturate(1.03);
+  image-rendering: -webkit-optimize-contrast;
+}
+
