@@ -17,7 +17,7 @@ export default function MediaGallery() {
       : professionalGallery.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="media-gallery" className="scroll-mt-32 space-y-14">
+    <section id="media-gallery" className="scroll-mt-24 space-y-12">
       {/* Executive Photo Gallery */}
       <div>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -47,15 +47,16 @@ export default function MediaGallery() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {filteredGallery.map((item) => (
             <figure key={item.id} className="overflow-hidden">
-              <div className="aspect-[16/10] bg-[#041B42] overflow-hidden">
+              <div className="aspect-[3/2] bg-[#041B42] overflow-hidden">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
+                  loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top img-sharp"
+                  className="w-full h-full object-cover object-[50%_15%]"
                 />
               </div>
-              <figcaption className="pt-4">
+              <figcaption className="pt-3.5">
                 <p className="text-xs font-sans text-[#062457]/70 dark:text-slate-300 mb-1">
                   <span className="text-[#F26D00] font-semibold mr-2">{item.event}</span>
                   <span className="tabular-nums">{item.year}</span>
@@ -70,9 +71,9 @@ export default function MediaGallery() {
       </div>
 
       {/* Speaking & Public Engagements Log */}
-      <div id="engagements-log" className="scroll-mt-32">
-        <div className="mb-8">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
+      <div id="engagements-log" className="scroll-mt-24 pt-4 border-t border-[#062457]/12 dark:border-white/15">
+        <div className="mb-6 pt-4">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-2.5">
             Media &amp; Speaking
           </h2>
           <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">

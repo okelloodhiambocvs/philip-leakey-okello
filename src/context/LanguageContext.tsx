@@ -53,8 +53,8 @@ const translations: Record<Language, Record<string, string>> = {
     mediaEngagement: "MEDIA & SPEAKING ENGAGEMENTS",
     curatedMoments: "Curated Professional Events",
     verifiedHotlines: "VERIFIED HOTLINES & INQUIRIES",
-    directHandshakes: "Direct Professional Contact",
-    newsletterBrief: "ELEGANT EXECUTIVE BRIEFING",
+    directHandshakes: "Direct Contact",
+    newsletterBrief: "EXECUTIVE BRIEFING",
     subscribeTitle: "Subscribe to Strategic Insights",
     complianceFootnote: "Audit indices align with public records of the Kenya National Treasury",
 
@@ -174,7 +174,7 @@ const translations: Record<Language, Record<string, string>> = {
     curatedMoments: "Événements Professionnels Sélectionnés",
     verifiedHotlines: "LIGNES DIRECTES VERIFIÉES & DEMANDES",
     directHandshakes: "Contact Professionnel Direct",
-    newsletterBrief: "BULLETIN EXÉCUTIF ÉLÉGANT",
+    newsletterBrief: "BULLETIN EXÉCUTIF",
     subscribeTitle: "Abonnez-vous aux Perspectives Stratégiques",
     complianceFootnote: "Données conformes aux dossiers officiels PSRA, Hazina Sacco et normes IPSAS / PFM",
 
@@ -387,7 +387,7 @@ export function Translate({ children, className, as: Component = "span" }: Trans
   const Tag = Component as any;
 
   return (
-    <Tag className={`${className} ${loading ? "animate-pulse opacity-70" : "transition-all duration-300"}`}>
+    <Tag className={`${className || ""} ${loading ? "opacity-75" : "transition-opacity duration-200"}`}>
       {translated}
     </Tag>
   );

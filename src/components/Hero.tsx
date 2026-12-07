@@ -15,34 +15,41 @@ export default function Hero({ onOpenCv, onNavigate }: HeroProps) {
 
   return (
     <section id="hero-section" className="bg-[#041B42] text-white overflow-hidden">
-      {/* Contained Native-Aspect Photography (Zero Desktop Head Crop & Zero Upscale Blur) */}
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-5 md:pt-7">
-        <div className="aspect-[16/10] w-full bg-[#041B42] overflow-hidden">
+      {/* Primary Executive Photography */}
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-3 md:pt-4">
+        <div className="aspect-[3/2] max-h-[500px] w-full bg-[#041B42] overflow-hidden">
           <img
-            src="/assets/aistudio/image_a1d90ad6.png"
-            alt="Philip Leakey Okello alongside Principal Secretary Raymond Omollo during an official executive engagement in Nairobi"
+            src="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.09_PM__1__e2f6dd3e.jpeg"
+            alt="Philip Leakey Okello with Principal Secretary Raymond Omollo during an official executive engagement in Nairobi"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top img-sharp"
+            className="w-full h-full object-cover object-[50%_18%]"
           />
         </div>
       </div>
 
-      {/* Clean Brand Navy Title Band Directly Beneath Photograph */}
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-10">
+      {/* Compact Mandate & Executive Actions Band */}
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-5 md:py-7">
         <div className="max-w-4xl">
-          <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-white mb-3 leading-[1.08] text-balance">
-            {t("heroTitle")}
+          <h1 className="font-serif text-2xl md:text-4xl font-bold tracking-tight text-white mb-2.5 leading-snug text-balance">
+            {language === "sw" ? (
+              <>
+                Mkurugenzi Mkuu / CEO, PSRA{" "}
+                <span className="text-[#FF851B]">· Mikakati, Utawala na Sera</span>
+              </>
+            ) : language === "fr" ? (
+              <>
+                Directeur Général / CEO, PSRA{" "}
+                <span className="text-[#FF851B]">· Stratégie, Gouvernance &amp; Politique</span>
+              </>
+            ) : (
+              <>
+                Director General / CEO, PSRA{" "}
+                <span className="text-[#FF851B]">· Strategy, Governance &amp; Policy</span>
+              </>
+            )}
           </h1>
 
-          <p className="text-lg md:text-xl font-serif text-[#FF851B] font-semibold mb-4 leading-relaxed">
-            {language === "sw"
-              ? "Mkurugenzi Mkuu / CEO, PSRA, Kiongozi wa Mikakati, Utawala na Sera"
-              : language === "fr"
-              ? "Directeur Général / CEO, PSRA, Stratégie, Gouvernance & Politique Publique"
-              : "Director General / CEO, PSRA, Strategy, Governance & Policy Leader"}
-          </p>
-
-          <p className="text-sm md:text-base font-sans font-light text-slate-100 mb-6 leading-relaxed">
+          <p className="text-sm md:text-base font-sans font-light text-slate-100 mb-4 leading-relaxed max-w-3xl">
             {t("heroDesc")}
           </p>
 

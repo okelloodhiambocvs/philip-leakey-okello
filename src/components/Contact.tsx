@@ -35,36 +35,33 @@ export default function Contact() {
     "https://wa.me/254726140245?text=Hello%20Philip%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect.";
 
   return (
-    <section id="contact" className="scroll-mt-32">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left Column: Direct Channels (Contact icons retained per user instruction) */}
-        <div className="lg:col-span-5 space-y-8">
+    <section id="contact" className="scroll-mt-24">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Left Column: Direct Channels */}
+        <div className="lg:col-span-5 space-y-6">
           <div>
             <h2 className="font-serif text-3xl font-bold text-[#062457] dark:text-white tracking-tight mb-2">
-              Connect Directly
+              Direct Contact
             </h2>
             <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
-              Initiate dialogues on regulatory structure, parastatal evaluations, governance board assignments, or press comments.
+              Get in touch regarding board governance appointments, regulatory advisory, speaking engagements, or media inquiries.
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             <a
               href="tel:+254726140245"
-              className="group flex items-start gap-4 py-2 hover:pl-1 transition-all"
+              className="group flex items-start gap-4 py-1.5 hover:pl-1 transition-all"
             >
               <div className="pt-1 text-[#062457] dark:text-[#FF851B] shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
                 <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
-                  Official Hotline (Kenya)
+                  Telephone
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 tabular-nums group-hover:text-[#F26D00] transition-colors">
                   +254 726 140 245
-                </span>
-                <span className="block text-xs text-[#062457]/80 dark:text-slate-300 mt-0.5">
-                  Initiate direct voice call
                 </span>
               </div>
             </a>
@@ -73,50 +70,44 @@ export default function Contact() {
               href={prefilledWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start gap-4 py-2 hover:pl-1 transition-all"
+              className="group flex items-start gap-4 py-1.5 hover:pl-1 transition-all"
             >
               <div className="pt-1 text-[#F26D00] dark:text-[#FF851B] shrink-0">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
                 <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
-                  WhatsApp Channel
+                  WhatsApp
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 group-hover:text-[#F26D00] transition-colors">
-                  Start Mobile Chat
-                </span>
-                <span className="block text-xs text-[#F26D00] dark:text-[#FF851B] mt-0.5">
-                  Opens direct message thread
+                  Message via WhatsApp
                 </span>
               </div>
             </a>
 
             <a
               href="mailto:info@leakeyokello.com"
-              className="group flex items-start gap-4 py-2 hover:pl-1 transition-all"
+              className="group flex items-start gap-4 py-1.5 hover:pl-1 transition-all"
             >
               <div className="pt-1 text-[#062457] dark:text-[#FF851B] shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
                 <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
-                  Advisory Inbox
+                  Email
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 group-hover:text-[#F26D00] transition-colors">
                   info@leakeyokello.com
-                </span>
-                <span className="block text-xs text-[#062457]/70 dark:text-slate-300 mt-0.5">
-                  Typical reply within 24 hours
                 </span>
               </div>
             </a>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-            <span className="text-xs font-sans text-[#062457]/70 dark:text-slate-300">
-              Connect With Me
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#062457]/12 dark:border-white/15">
+            <span className="text-xs font-sans text-[#062457]/70 dark:text-slate-300 pt-3">
+              Profiles
             </span>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-5 pt-3">
               <a
                 href="https://www.linkedin.com/in/phillip-leakey/"
                 target="_blank"
@@ -142,21 +133,21 @@ export default function Contact() {
         {/* Right Column: Formal Inquiry Form */}
         <div className="lg:col-span-7">
           <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white tracking-tight mb-2">
-            Executive Registry Contact
+            Send a Message
           </h3>
-          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed mb-6">
-            Complete the inquiry form below to request an advisory appointment, parastatal strategic plan review, or panel participation.
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed mb-5">
+            Use the form below for advisory consultations, speaking invitations, or institutional correspondence.
           </p>
 
           {isSuccess ? (
             <div className="p-8 bg-[#041B42] text-white">
-              <h4 className="font-serif text-xl font-bold mb-2 text-[#FF851B]">Inquiry Registered</h4>
+              <h4 className="font-serif text-xl font-bold mb-2 text-[#FF851B]">Message Received</h4>
               <p className="text-sm text-slate-200 leading-relaxed">
-                Thank you. Your institutional inquiry has been formally logged for Philip Leakey Okello&apos;s administrative office in Nairobi.
+                Thank you. Your inquiry has been received by Philip Leakey Okello&apos;s office in Nairobi.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold mb-1.5">
@@ -167,20 +158,20 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g., Dr. Arthur Vance"
+                    placeholder="Your full name"
                     className="w-full px-3.5 py-2.5 bg-[#F5F7FA] dark:bg-white/5 text-[#062457] dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#F26D00]"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold mb-1.5">
-                    Institutional Affiliation *
+                    Organization / Institution *
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.affiliation}
                     onChange={(e) => setFormData({ ...formData, affiliation: e.target.value })}
-                    placeholder="e.g., Ministry of Defense"
+                    placeholder="Organization name"
                     className="w-full px-3.5 py-2.5 bg-[#F5F7FA] dark:bg-white/5 text-[#062457] dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#F26D00]"
                   />
                 </div>
@@ -195,14 +186,14 @@ export default function Contact() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="e.g., representation@alliance.org"
+                  placeholder="name@organization.com"
                   className="w-full px-3.5 py-2.5 bg-[#F5F7FA] dark:bg-white/5 text-[#062457] dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#F26D00]"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold mb-1.5">
-                  Inquiry Subject *
+                  Subject *
                 </label>
                 <select
                   value={formData.subject}
@@ -210,21 +201,21 @@ export default function Contact() {
                   className="w-full px-3.5 py-2.5 bg-[#F5F7FA] dark:bg-white/5 text-[#062457] dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#F26D00] cursor-pointer"
                 >
                   <option value="Executive Advisory">Executive Advisory Consultation</option>
-                  <option value="Governance / Board Seat">Board Governance Selection</option>
-                  <option value="Policy formulation / Regulatory Analysis">Policy Drafting &amp; Auditing</option>
-                  <option value="Media Comment / Panel Keynote">Press Booking &amp; Panel Speaking</option>
+                  <option value="Governance / Board Seat">Board Governance Appointment</option>
+                  <option value="Policy formulation / Regulatory Analysis">Policy &amp; Regulatory Consultation</option>
+                  <option value="Media Comment / Panel Keynote">Speaking &amp; Media Inquiry</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold mb-1.5">
-                  Operational Brief / Notes
+                  Message
                 </label>
                 <textarea
                   rows={4}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Detail the scope of the governance inquiry, timeline constraints, and board expectations..."
+                  placeholder="Share details of your inquiry..."
                   className="w-full px-3.5 py-2.5 bg-[#F5F7FA] dark:bg-white/5 text-[#062457] dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#F26D00] resize-none"
                 />
               </div>
@@ -233,7 +224,7 @@ export default function Contact() {
                 type="submit"
                 className="w-full flex items-center justify-center gap-2 bg-[#062457] dark:bg-[#F26D00] hover:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-bold tracking-wider uppercase py-2.5 transition-colors cursor-pointer"
               >
-                <span>Submit Inquiry</span>
+                <span>Send Message</span>
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>

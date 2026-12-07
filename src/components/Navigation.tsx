@@ -10,7 +10,6 @@ import { useLanguage } from "../context/LanguageContext";
 import { siteSearchIndex, careerTimeline, publicationsArchive, SearchIndexItem } from "../data";
 
 interface NavigationProps {
-  onNextJsDocOpen: () => void;
   onOpenCv?: () => void;
   isDarkMode?: boolean;
   onToggleDarkMode?: () => void;
@@ -26,9 +25,17 @@ export default function Navigation({
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const { language, t } = useLanguage();
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const aboutDropdownItems = [
     {
@@ -117,10 +124,16 @@ export default function Navigation({
 
   return (
     <>
-      <header id="main-nav-container" className="sticky top-0 left-0 w-full z-50">
-        {/* Frosted Glass Obama-Style Navigation Bar */}
-        <div className="bg-white/80 dark:bg-[#04122b]/80 backdrop-blur-xl backdrop-saturate-150 shadow-sm transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-6 md:px-12 py-2 flex items-center justify-between gap-6">
+      <header id="main-nav-container" className="fixed top-0 left-0 right-0 z-50">
+        {/* Frosted Glass Navigation Bar */}
+        <div
+          className={`transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150 border-b ${
+            isScrolled
+              ? "bg-white/70 dark:bg-[#04122b]/72 border-[#062457]/12 dark:border-white/15 shadow-[0_10px_30px_rgba(4,27,66,0.10)]"
+              : "bg-white/75 dark:bg-[#04122b]/75 border-white/50 dark:border-white/10 shadow-[0_4px_20px_rgba(4,27,66,0.05)]"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 md:h-[74px] flex items-center justify-between gap-6">
             {/* Zone 1: Brand Logo */}
             <button
               onClick={() => handleSelectPage("home")}
@@ -128,32 +141,32 @@ export default function Navigation({
               className="flex items-center shrink-0 cursor-pointer focus:outline-none"
               aria-label="Philip Leakey Okello Home"
             >
-              <span className="h-20 md:h-24 overflow-hidden flex items-center justify-center dark:hidden">
+              <span className="h-14 md:h-16 overflow-hidden flex items-center justify-center dark:hidden">
                 <img
                   src="/assets/aistudio/Philip_Okello_Executive_Brand_Logo_7b09498d.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK, Strategic Executive, Governance Expert, Policy Leader. Driving Governance. Enabling Sustainable Growth."
+                  alt="Philip Leakey Okello, ACCA, IIAK"
                   referrerPolicy="no-referrer"
-                  className="h-[7.25rem] md:h-[8.5rem] w-auto max-w-none object-contain mix-blend-multiply pointer-events-none select-none"
+                  className="h-[5.5rem] md:h-[6.5rem] w-auto max-w-none object-contain mix-blend-multiply pointer-events-none select-none"
                 />
               </span>
-              <span className="hidden dark:flex h-16 md:h-20 items-center justify-center">
+              <span className="hidden dark:flex h-12 md:h-14 items-center justify-center">
                 <img
                   src="/assets/aistudio/Philip_Okello_Governance_Brand_Banner_98a68d4e.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK, Strategic Executive, Governance Expert, Policy Leader. Driving Governance. Enabling Sustainable Growth."
+                  alt="Philip Leakey Okello, ACCA, IIAK"
                   referrerPolicy="no-referrer"
-                  className="h-14 md:h-[4.75rem] w-auto max-w-none object-contain pointer-events-none select-none"
+                  className="h-11 md:h-14 w-auto max-w-none object-contain pointer-events-none select-none"
                 />
               </span>
             </button>
 
-            {/* Zone 2: Clean Obama-Inspired Single-Line Links (Home, About Us Dropdown, Timeline, Contact) */}
+            {/* Zone 2: Primary Navigation */}
             <nav id="desktop-navigation" className="hidden lg:flex items-center gap-8">
               <button
                 onClick={() => handleSelectPage("home")}
-                className={`text-sm font-sans whitespace-nowrap shrink-0 py-5 transition-colors cursor-pointer ${
+                className={`text-sm font-sans whitespace-nowrap shrink-0 py-4 transition-colors cursor-pointer ${
                   activePage === "home"
                     ? "text-[#F26D00] dark:text-[#FF851B] font-bold"
-                    : "text-[#062457] dark:text-slate-200 font-semibold hover:text-[#F26D00]"
+                    : "text-[#062457] dark:text-slate-100 font-semibold hover:text-[#F26D00]"
                 }`}
               >
                 {language === "sw" ? "Nyumbani" : language === "fr" ? "Accueil" : "Home"}
@@ -171,10 +184,10 @@ export default function Navigation({
                   onClick={() => setIsAboutDropdownOpen((prev) => !prev)}
                   aria-expanded={isAboutDropdownOpen}
                   aria-haspopup="true"
-                  className={`text-sm font-sans whitespace-nowrap shrink-0 py-5 flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`text-sm font-sans whitespace-nowrap shrink-0 py-4 flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isAboutChildActive
                       ? "text-[#F26D00] dark:text-[#FF851B] font-bold"
-                      : "text-[#062457] dark:text-slate-200 font-semibold hover:text-[#F26D00]"
+                      : "text-[#062457] dark:text-slate-100 font-semibold hover:text-[#F26D00]"
                   }`}
                 >
                   <span>
@@ -192,7 +205,7 @@ export default function Navigation({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 w-60 bg-white/95 dark:bg-[#041B42]/95 backdrop-blur-xl shadow-xl py-2 z-50"
+                      className="absolute top-full left-0 w-60 bg-white/85 dark:bg-[#041B42]/85 backdrop-blur-2xl border border-[#062457]/10 dark:border-white/15 shadow-xl py-2 z-50"
                       role="menu"
                     >
                       {aboutDropdownItems.map((item) => {
@@ -205,10 +218,10 @@ export default function Navigation({
                             key={item.id}
                             role="menuitem"
                             onClick={() => handleSelectPage(item.id)}
-                            className={`w-full text-left px-5 py-3 text-sm font-sans transition-colors cursor-pointer block ${
+                            className={`w-full text-left px-5 py-2.5 text-sm font-sans transition-colors cursor-pointer block ${
                               isItemActive
                                 ? "text-[#F26D00] dark:text-[#FF851B] font-bold bg-[#062457]/5 dark:bg-white/10"
-                                : "text-[#062457] dark:text-slate-200 hover:bg-[#062457]/5 dark:hover:bg-white/5 hover:text-[#F26D00]"
+                                : "text-[#062457] dark:text-slate-100 hover:bg-[#062457]/5 dark:hover:bg-white/10 hover:text-[#F26D00]"
                             }`}
                           >
                             {item.label}
@@ -222,17 +235,17 @@ export default function Navigation({
 
               <button
                 onClick={() => handleSelectPage("contact")}
-                className={`text-sm font-sans whitespace-nowrap shrink-0 py-5 transition-colors cursor-pointer ${
+                className={`text-sm font-sans whitespace-nowrap shrink-0 py-4 transition-colors cursor-pointer ${
                   activePage === "contact"
                     ? "text-[#F26D00] dark:text-[#FF851B] font-bold"
-                    : "text-[#062457] dark:text-slate-200 font-semibold hover:text-[#F26D00]"
+                    : "text-[#062457] dark:text-slate-100 font-semibold hover:text-[#F26D00]"
                 }`}
               >
                 {t("contact")}
               </button>
             </nav>
 
-            {/* Zone 3: Obama-Inspired Functional Site Search */}
+            {/* Zone 3: Site Search */}
             <div ref={searchRef} className="hidden lg:block relative w-64 shrink-0">
               <form onSubmit={handleSearchSubmit} className="flex items-stretch">
                 <label htmlFor="site-search-input" className="sr-only">
@@ -248,12 +261,12 @@ export default function Navigation({
                     setIsSearchFocused(true);
                   }}
                   placeholder="Search..."
-                  className="w-full h-10 px-3.5 text-xs font-sans bg-[#F5F7FA] dark:bg-[#062457]/70 text-[#062457] dark:text-white placeholder:text-[#062457]/50 dark:placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#F26D00]"
+                  className="w-full h-9 px-3.5 text-xs font-sans bg-white/60 dark:bg-[#062457]/55 border border-[#062457]/12 dark:border-white/15 text-[#062457] dark:text-white placeholder:text-[#062457]/55 dark:placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#F26D00]"
                 />
                 <button
                   type="submit"
                   aria-label="Search site"
-                  className="h-10 px-3.5 bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                  className="h-9 px-3.5 bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -267,7 +280,7 @@ export default function Navigation({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-full right-0 mt-2 w-80 bg-white dark:bg-[#041B42] shadow-2xl py-2 z-50 max-h-96 overflow-y-auto"
+                    className="absolute top-full right-0 mt-2 w-80 bg-white/90 dark:bg-[#041B42]/90 backdrop-blur-2xl border border-[#062457]/10 dark:border-white/15 shadow-2xl py-2 z-50 max-h-96 overflow-y-auto"
                   >
                     {searchResults.length > 0 ? (
                       searchResults.map((result) => (
@@ -278,7 +291,7 @@ export default function Navigation({
                             handleSelectPage(result.page, result.anchor);
                             setSearchQuery("");
                           }}
-                          className="w-full text-left px-4 py-3 hover:bg-[#F5F7FA] dark:hover:bg-white/10 transition-colors cursor-pointer block"
+                          className="w-full text-left px-4 py-3 hover:bg-[#062457]/5 dark:hover:bg-white/10 transition-colors cursor-pointer block"
                         >
                           <span className="block text-[10px] font-sans font-bold uppercase tracking-wider text-[#F26D00]">
                             {result.category}
@@ -324,7 +337,7 @@ export default function Navigation({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white/95 dark:bg-[#04122b]/95 backdrop-blur-xl pt-32 px-8 flex flex-col justify-between pb-12 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-white/90 dark:bg-[#04122b]/92 backdrop-blur-2xl pt-24 px-8 flex flex-col justify-between pb-12 lg:hidden overflow-y-auto"
           >
             <div className="flex flex-col space-y-4">
               {/* Mobile Search */}

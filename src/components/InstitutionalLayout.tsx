@@ -29,22 +29,20 @@ export function PageBanner({
 }: PageBannerProps) {
   return (
     <section className="bg-[#041B42] text-white overflow-hidden">
-      {/* Unobstructed Contained Sub-Page Photography (Zero Head Crop & Zero Upscale Blur) */}
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-5 md:pt-7">
-        <div className="aspect-[16/9] max-h-[540px] w-full bg-[#041B42] overflow-hidden">
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pt-3 md:pt-4">
+        <div className="aspect-[3/2] max-h-[480px] w-full bg-[#041B42] overflow-hidden">
           <img
             src={bgImage}
             alt={title}
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top img-sharp"
+            className="w-full h-full object-cover object-[50%_18%]"
           />
         </div>
       </div>
 
-      {/* Crisp Brand Navy Page Header Band Directly Beneath Photograph */}
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-10">
+      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 py-6 md:py-8">
         <div className="max-w-4xl">
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-white tracking-tight leading-[1.1] mb-3 text-balance">
+          <h1 className="font-serif text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.12] mb-2.5 text-balance">
             {title}
           </h1>
 
@@ -52,7 +50,7 @@ export function PageBanner({
             {subtitle}
           </p>
 
-          {actions && <div className="mt-6">{actions}</div>}
+          {actions && <div className="mt-5">{actions}</div>}
         </div>
       </div>
     </section>
@@ -81,16 +79,15 @@ export function SidebarPageShell({
 
   return (
     <div className="bg-white dark:bg-[#04122b] transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Page-Only Sidebar: On This Page Only */}
-          <aside className="lg:col-span-3 lg:sticky lg:top-32">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-11">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <aside className="lg:col-span-3 lg:sticky lg:top-24">
             {anchors.length > 0 && (
               <div>
-                <h2 className="text-xs font-sans font-bold uppercase tracking-[0.18em] text-[#062457] dark:text-[#FF851B] mb-4">
+                <h2 className="text-xs font-sans font-bold uppercase tracking-[0.18em] text-[#062457] dark:text-[#FF851B] mb-3">
                   On This Page
                 </h2>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {anchors.map((anchor) => (
                     <li key={anchor.id}>
                       <button
@@ -106,8 +103,7 @@ export function SidebarPageShell({
             )}
           </aside>
 
-          {/* Right Main Editorial Content Column (Uniformly Left-Aligned) */}
-          <div className="lg:col-span-9 min-w-0 space-y-16">
+          <div className="lg:col-span-9 min-w-0 space-y-12">
             {children}
           </div>
         </div>

@@ -21,7 +21,6 @@ import Education from "./components/Education";
 import Contact from "./components/Contact";
 import OutreachPortal from "./components/OutreachPortal";
 import ExecutiveCv from "./components/ExecutiveCv";
-import ExportDocs from "./components/ExportDocs";
 import NewsletterBrief from "./components/NewsletterBrief";
 import LegalPage from "./components/LegalPages";
 
@@ -35,9 +34,51 @@ type PageId =
   | "privacy-policy"
   | "terms";
 
+const pageSeoMap: Record<PageId, { title: string; description: string }> = {
+  home: {
+    title: "Philip Leakey Okello | Director General & CEO, PSRA",
+    description:
+      "Official executive profile of Philip Leakey Okello, ACCA, IIAK — Director General / CEO of PSRA, Governance Expert, and Public Policy Leader in Kenya.",
+  },
+  biography: {
+    title: "Biography – Philip Leakey Okello | Director General & CEO, PSRA",
+    description:
+      "Career journey of Philip Leakey Okello across Hazina Sacco board stewardship, public financial management, and executive leadership at PSRA.",
+  },
+  governance: {
+    title: "Governance & Policy – Philip Leakey Okello | PSRA",
+    description:
+      "Board stewardship, Private Security Regulations 2024 implementation, IPSAS and PFM Act oversight, and policy publications by Philip Leakey Okello.",
+  },
+  credentials: {
+    title: "Credentials & Education – Philip Leakey Okello, ACCA, IIAK",
+    description:
+      "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, ISO 9001 QMS, peer-reviewed finance research, and downloadable CV.",
+  },
+  gallery: {
+    title: "Executive Gallery – Philip Leakey Okello",
+    description:
+      "Official photography from national security forums, Ministry of Interior consultations, parliamentary committee sessions, and board deliberations.",
+  },
+  contact: {
+    title: "Contact – Philip Leakey Okello | Nairobi, Kenya",
+    description:
+      "Direct contact channels for board governance appointments, regulatory advisory, speaking invitations, and official inquiries in Nairobi.",
+  },
+  "privacy-policy": {
+    title: "Privacy Policy – Philip Leakey Okello",
+    description:
+      "Data protection and correspondence privacy commitments for the official executive website of Philip Leakey Okello.",
+  },
+  terms: {
+    title: "Terms & Conditions – Philip Leakey Okello",
+    description:
+      "Public charter and terms of use governing published executive materials and resources on the official website of Philip Leakey Okello.",
+  },
+};
+
 export default function App() {
   const [isCvOpen, setIsCvOpen] = useState(false);
-  const [isExportDocsOpen, setIsExportDocsOpen] = useState(false);
 
   const getPageFromHash = (): PageId => {
     if (typeof window === "undefined") return "home";
@@ -73,6 +114,40 @@ export default function App() {
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  // Update per-page SEO title, description, OpenGraph, and canonical URL
+  useEffect(() => {
+    const seo = pageSeoMap[activePage] || pageSeoMap.home;
+    document.title = seo.title;
+
+    const canonicalUrl =
+      window.location.origin + window.location.pathname + (activePage === "home" ? "" : `#${activePage}`);
+
+    let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement("link");
+      canonicalEl.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute("href", canonicalUrl);
+
+    const updateMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    updateMeta('meta[name="description"]', "name", "description", seo.description);
+    updateMeta('meta[property="og:title"]', "property", "og:title", seo.title);
+    updateMeta('meta[property="og:description"]', "property", "og:description", seo.description);
+    updateMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    updateMeta('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
+    updateMeta('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
+  }, [activePage]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -132,9 +207,11 @@ export default function App() {
     {
       id: "biography",
       kicker: "Executive Biography",
-      title: "Full Career Journey & Public Service",
+      title: "Career Journey & Public Service",
       desc: "Detailed biography spanning Hazina Sacco board stewardship and progressive executive leadership up to Director General / CEO of PSRA.",
       cta: "Read Full Biography",
+      imageUrl: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__2__e65d2573.jpeg",
+      imageAlt: "Philip Leakey Okello shaking hands with Principal Secretary Raymond Omollo",
     },
     {
       id: "governance",
@@ -142,6 +219,8 @@ export default function App() {
       title: "Board Stewardship & Regulatory Reform",
       desc: "Oversight under Private Security Regulations 2024, Audit Committee stewardship, public participation frameworks, and policy publications.",
       cta: "Explore Governance & Policy",
+      imageUrl: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.11_PM__1__dae788b5.jpeg",
+      imageAlt: "Philip Leakey Okello addressing a regulatory oversight committee from the lectern",
     },
     {
       id: "credentials",
@@ -149,6 +228,8 @@ export default function App() {
       title: "Academic Degrees, ACCA, IIAK & CV",
       desc: "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, ISO 9001 QMS, IPSAS/PFM specialist, and downloadable Profile PDF.",
       cta: "View Credentials",
+      imageUrl: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__1__0d48cd21.jpeg",
+      imageAlt: "Philip Leakey Okello seated in an executive boardroom committee session",
     },
     {
       id: "gallery",
@@ -156,14 +237,15 @@ export default function App() {
       title: "Executive Gallery & Public Forums",
       desc: "Browse official photography from Harambee House briefings, Ministry of Interior consultations, board sessions, and community outreach.",
       cta: "View Gallery",
+      imageUrl: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.09_PM_09a4578c.jpeg",
+      imageAlt: "Philip Leakey Okello speaking at a Ministry of Interior consultative roundtable",
     },
   ];
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#04122b] text-[#062457] dark:text-slate-100 transition-colors duration-300 relative flex flex-col justify-between">
-      {/* Frosted Glass Navigation Bar with About Us Dropdown (Biography, Governance & Policy, Credentials, Gallery) */}
+      {/* Fixed Frosted Glass Navigation Bar */}
       <Navigation
-        onNextJsDocOpen={() => setIsExportDocsOpen(true)}
         onOpenCv={() => setIsCvOpen(true)}
         isDarkMode={isDarkMode}
         onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
@@ -171,7 +253,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main id="executive-canvas" className="flex-1">
+      <main id="executive-canvas" className="flex-1 pt-16 md:pt-[74px]">
         {/* ================= PAGE 1: HOME / LANDING PAGE ================= */}
         {activePage === "home" && (
           <div key="home-page">
@@ -182,7 +264,7 @@ export default function App() {
               onNavigate={handleNavigate}
               onOpenCv={() => setIsCvOpen(true)}
               anchors={[
-                { id: "overview", label: "About Me" },
+                { id: "overview", label: "Executive Overview" },
                 { id: "foundations", label: "Vision, Mission & Core Values" },
                 { id: "timeline", label: "Career Progression & Systemic Impact" },
                 { id: "dossiers", label: "Core Leadership & Governance" },
@@ -193,8 +275,8 @@ export default function App() {
               <VisionMissionValues />
               <Timeline mode="home" onNavigate={handleNavigate} />
 
-              <section id="dossiers" className="scroll-mt-32 pt-4">
-                <div className="mb-8">
+              <section id="dossiers" className="scroll-mt-24 pt-2 border-t border-[#062457]/12 dark:border-white/15">
+                <div className="mb-8 pt-4">
                   <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
                     Core Leadership &amp; Corporate Governance Pillars
                   </h2>
@@ -203,8 +285,7 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Clean Typographic Pillars (Engagement Images Moved to Gallery) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
                   {dossierCards.map((card) => (
                     <button
                       key={card.id}
@@ -212,6 +293,15 @@ export default function App() {
                       className="text-left group flex flex-col justify-between cursor-pointer"
                     >
                       <div>
+                        <div className="aspect-[3/2] w-full bg-[#041B42] overflow-hidden mb-4">
+                          <img
+                            src={card.imageUrl}
+                            alt={card.imageAlt}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover object-[50%_18%] group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                        </div>
                         <span className="block text-xs font-sans text-[#F26D00] font-bold uppercase tracking-wider mb-1.5">
                           {card.kicker}
                         </span>
@@ -222,7 +312,7 @@ export default function App() {
                           {card.desc}
                         </p>
                       </div>
-                      <div className="mt-4 text-xs font-sans font-semibold uppercase tracking-wider text-[#062457] dark:text-[#FF851B] group-hover:text-[#F26D00] transition-colors">
+                      <div className="mt-3.5 text-xs font-sans font-semibold uppercase tracking-wider text-[#062457] dark:text-[#FF851B] group-hover:text-[#F26D00] transition-colors">
                         <span>{card.cta}</span>
                       </div>
                     </button>
@@ -235,13 +325,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 2: BIOGRAPHY (Engagement Photos Moved to Gallery) ================= */}
+        {/* ================= PAGE 2: BIOGRAPHY ================= */}
         {activePage === "biography" && (
           <div key="biography-page">
             <PageBanner
               title="Biography of Philip Leakey Okello"
               subtitle="Over a decade across cooperative board stewardship, financial governance, and national security regulation from Nairobi to Director General / CEO of PSRA."
-              bgImage="/assets/aistudio/image_6a7591a6.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM_bfae88da.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -259,13 +349,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 3: GOVERNANCE & POLICY (Engagement Photo Moved to Gallery) ================= */}
+        {/* ================= PAGE 3: GOVERNANCE & POLICY ================= */}
         {activePage === "governance" && (
           <div key="governance-page">
             <PageBanner
               title="Governance, Board & Policy Impact"
               subtitle="Secretary to the PSRA Board of Management, former Audit & Risk Chair at Hazina Sacco Society Limited, and steward of Kenya's Private Security Regulations 2024."
-              bgImage="/assets/aistudio/image_713c9b56.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.09_PM__3__ad8f9215.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -276,7 +366,7 @@ export default function App() {
                 { id: "governance", label: "Board Stewardship & Oversight" },
                 { id: "policy", label: "Policy Reforms & Mandates" },
                 { id: "philosophy", label: "Leadership Philosophy" },
-                { id: "publications", label: "Policy Publications" },
+                { id: "publications", label: "Publications & Policy Papers" },
               ]}
             >
               <Governance />
@@ -287,13 +377,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 4: CREDENTIALS (Engagement Photo Moved to Gallery) ================= */}
+        {/* ================= PAGE 4: CREDENTIALS ================= */}
         {activePage === "credentials" && (
           <div key="credentials-page">
             <PageBanner
               title="Credentials, Education & Certifications"
               subtitle="PhD Candidate in Business Management (Finance) and MBA (Moi University), BSc (Oxford Brookes University), ACCA Certified, Member IIAK, QMS ISO 9001 & IPSAS/PFM specialist."
-              bgImage="/assets/aistudio/image_a0458a50.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__3__6ab9c248.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -308,14 +398,14 @@ export default function App() {
             >
               <Education />
 
-              <section id="cv-dossier" className="scroll-mt-32 pt-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <section id="cv-dossier" className="scroll-mt-24 pt-4 border-t border-[#062457]/12 dark:border-white/15">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
                   <div className="space-y-2">
                     <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white">
                       Curriculum Vitae &amp; LinkedIn Profile (PDF)
                     </h3>
                     <p className="text-sm md:text-base text-[#062457]/90 dark:text-slate-300 max-w-lg leading-relaxed font-sans">
-                      Preview my interactive Curriculum Vitae or download my verified executive LinkedIn profile PDF detailing executive leadership at PSRA and Hazina Sacco.
+                      Preview the Curriculum Vitae or download the executive profile PDF detailing leadership at PSRA and Hazina Sacco.
                     </p>
                   </div>
 
@@ -340,13 +430,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 5: GALLERY (Dedicated Home for All Engagement Images) ================= */}
+        {/* ================= PAGE 5: GALLERY ================= */}
         {activePage === "gallery" && (
           <div key="gallery-page">
             <PageBanner
               title="Executive Gallery & Public Engagements"
-              subtitle="Official photography from Harambee House briefings, Ministry of Interior consultations, executive board sessions, and stakeholder outreach forums across Kenya."
-              bgImage="/assets/aistudio/image_40d0235d.png"
+              subtitle="Official photography from Harambee House briefings, Ministry of Interior consultations, parliamentary oversight sessions, and stakeholder forums across Kenya."
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.09_PM_09a4578c.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -369,7 +459,7 @@ export default function App() {
             <PageBanner
               title="Connect With Philip Leakey Okello"
               subtitle="Reach out regarding board governance appointments, regulatory leadership, keynote speaking, or strategic advisory collaborations."
-              bgImage="/assets/aistudio/image_fe8bfee5.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__2__e65d2573.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -378,7 +468,7 @@ export default function App() {
               onOpenCv={() => setIsCvOpen(true)}
               anchors={[
                 { id: "contact", label: "Direct Channels & Inquiry Form" },
-                { id: "outreach-portal", label: "Diplomatic Broadcast Translator" },
+                { id: "outreach-portal", label: "Document Translation" },
               ]}
             >
               <Contact />
@@ -387,13 +477,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 7: PRIVACY POLICY (FULL PAGE) ================= */}
+        {/* ================= PAGE 7: PRIVACY POLICY ================= */}
         {activePage === "privacy-policy" && (
           <div key="privacy-page">
             <PageBanner
               title="Privacy Policy"
               subtitle="Data protection commitments and correspondence privacy standards for the official website of Philip Leakey Okello."
-              bgImage="/assets/aistudio/image_a0458a50.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__1__0d48cd21.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -411,13 +501,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 8: TERMS & CONDITIONS (FULL PAGE) ================= */}
+        {/* ================= PAGE 8: TERMS & CONDITIONS ================= */}
         {activePage === "terms" && (
           <div key="terms-page">
             <PageBanner
               title="Terms & Conditions"
               subtitle="Public website charter, intellectual property accords, and usage terms governing published executive materials."
-              bgImage="/assets/aistudio/image_713c9b56.png"
+              bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.11_PM__1__dae788b5.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
             <SidebarPageShell
@@ -436,11 +526,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Obama-Inspired Footer */}
-      <footer className="bg-[#041B42] text-white pt-14 pb-12 print:hidden">
+      {/* Footer */}
+      <footer className="bg-[#041B42] text-white pt-12 pb-10 print:hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 pb-8">
-            <div className="space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-6">
+            <div className="space-y-5">
               <button
                 onClick={() => handleNavigate("home")}
                 className="inline-block cursor-pointer focus:outline-none"
@@ -448,9 +538,9 @@ export default function App() {
               >
                 <img
                   src="/assets/aistudio/Philip_Okello_Governance_Brand_Banner_98a68d4e.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK. Strategic Executive, Governance Expert, Policy Leader. Driving Governance. Enabling Sustainable Growth."
+                  alt="Philip Leakey Okello, ACCA, IIAK"
                   referrerPolicy="no-referrer"
-                  className="h-16 md:h-20 w-auto object-contain"
+                  className="h-14 md:h-16 w-auto object-contain"
                 />
               </button>
 
@@ -474,9 +564,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="space-y-4 lg:text-right shrink-0">
+            <div className="space-y-3.5 lg:text-right shrink-0">
               <h2 className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#FF851B]">
-                Connect With Us
+                Connect
               </h2>
 
               <div className="flex items-center lg:justify-end gap-3">
@@ -484,25 +574,25 @@ export default function App() {
                   href="https://www.linkedin.com/in/phillip-leakey/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 hover:bg-[#F26D00] text-white transition-colors inline-flex items-center justify-center"
+                  className="w-9 h-9 bg-white/10 hover:bg-[#F26D00] text-white transition-colors inline-flex items-center justify-center"
                   aria-label="LinkedIn"
                   title="LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-4 h-4" />
                 </a>
                 <a
                   href="https://www.facebook.com/spartacus.jamach"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 hover:bg-[#F26D00] text-white transition-colors inline-flex items-center justify-center"
+                  className="w-9 h-9 bg-white/10 hover:bg-[#F26D00] text-white transition-colors inline-flex items-center justify-center"
                   aria-label="Facebook"
                   title="Facebook"
                 >
-                  <Facebook className="w-5 h-5" />
+                  <Facebook className="w-4 h-4" />
                 </a>
               </div>
 
-              <div className="text-xs font-sans text-slate-300 pt-1">
+              <div className="text-xs font-sans text-slate-300 pt-0.5">
                 <p className="flex flex-wrap lg:justify-end gap-x-4 gap-y-1">
                   <a href="mailto:info@leakeyokello.com" className="hover:text-[#FF851B] transition-colors">
                     info@leakeyokello.com
@@ -515,7 +605,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-sans text-slate-400">
+          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-sans text-slate-400">
             <span>
               © {new Date().getFullYear()} Philip Leakey Okello. All Rights Reserved.
             </span>
@@ -524,17 +614,13 @@ export default function App() {
         </div>
       </footer>
 
-      {/* CV & Export Modals */}
+      {/* CV Modal */}
       <AnimatePresence>
         {isCvOpen && <ExecutiveCv onClose={() => setIsCvOpen(false)} />}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {isExportDocsOpen && <ExportDocs onClose={() => setIsExportDocsOpen(false)} />}
-      </AnimatePresence>
-
-      {/* Minimal Transparent Floating Controls */}
-      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 print:hidden">
+      {/* Theme & Scroll Controls */}
+      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-1.5 bg-white/80 dark:bg-[#062457]/80 backdrop-blur-md border border-[#062457]/15 dark:border-white/15 px-2 py-1 shadow-sm print:hidden">
         <button
           onClick={() => setIsDarkMode(!isDarkMode)}
           className="w-7 h-7 text-[#062457] dark:text-white hover:text-[#F26D00] dark:hover:text-[#FF851B] transition-colors flex items-center justify-center cursor-pointer"
