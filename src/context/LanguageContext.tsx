@@ -59,17 +59,17 @@ const translations: Record<Language, Record<string, string>> = {
     complianceFootnote: "Audit indices align with public records of the Kenya National Treasury",
 
     // Hero Text
-    heroSubtitle: "Systemic Reform, Regulatory Rigor, and Unyielding Institutional Modernization.",
+    heroSubtitle: "Strategic Leadership, Governance & Public Financial Oversight.",
     heroTitle: "Philip Leakey Okello",
-    heroDesc: "A nearly two-decade state-level architect regulatory leader overseeing the private security sector, deploying national security integration and public accountability.",
-    viewDossier: "View Executive Dossier",
+    heroDesc: "Director General / CEO at the Private Security Regulatory Authority (PSRA) with over a decade of executive experience steering multi-billion-shilling financial oversight, regulatory policy reform, and institutional governance.",
+    viewDossier: "Read About Me",
     viewCv: "View Official CV",
 
     // Descriptions & Content Summaries
-    achievementsDesc: "True leadership registers itself in measurable institutional stability. Philip Leakey Okello’s record is defined by consistent fiduciary balance sheets, scaled security enforcement registries, and a massive corps of trained and vetted public-sector personnel.",
-    philosophyTitle: "The Philosophy of Regulatory Governance",
-    philosophyBody: "True governance is not merely the enforcement of rules, but the creation of an environment where integrity becomes a natural default, and public services operate with predictable excellence.",
-    newsletterDesc: "Receive exclusive quarterly analyses, regulatory summaries, and strategic policy updates on corporate governance, African capital markets, and defense oversight.",
+    achievementsDesc: "Measured across over a decade of public and board-level leadership: regulating 3,000+ licensed security providers, stewarding KSh 1.2B+ annual PSRA budgets, and guiding governance for KSh 10B+ in cooperative assets.",
+    philosophyTitle: "Leadership & Governance Philosophy",
+    philosophyBody: "I am passionate about driving strategic initiatives that strengthen governance, improve policy outcomes, and enable sustainable public and private sector growth.",
+    newsletterDesc: "Receive quarterly updates, regulatory insights on the Private Security Regulations 2024, and governance briefs from the office of Philip Leakey Okello.",
     emailAddress: "Official Email Address",
     subscribeButton: "Request Subscription",
     subscribing: "Registering...",
@@ -78,14 +78,14 @@ const translations: Record<Language, Record<string, string>> = {
   sw: {
     // Navigation / General
     biography: "Wasifu",
-    governance: "Utawala & Halmashauri",
+    governance: "Utawala & Bodi",
     policy: "Athari za Sera",
-    publications: "Uongozi wa Fikra",
-    credentials: "Vyeti & Sifa",
+    publications: "Machapisho & Habari",
+    credentials: "Vyeti & Elimu",
     contact: "Mawasiliano",
     requestConsultation: "Omba Mashauriano",
     directLines: "Nambari za Mawasiliano",
-    dossierLabel: "JALADA LA UTENDAJI & TAARIFA YA MKAKATI",
+    dossierLabel: "MKURUGENZI MKUU / CEO · PSRA · ACCA, IIAK",
     readTime: "Muda wa Kusoma",
     minRead: "Kusoma kwa Dakika",
     backToTop: "Nenda Juu",
@@ -116,20 +116,20 @@ const translations: Record<Language, Record<string, string>> = {
     directHandshakes: "Mawasiliano ya Moja kwa Moja ya Kitaaluma",
     newsletterBrief: "HABARI MAALUM KWA WAKURUGENZI",
     subscribeTitle: "Jiandikishe kwa Mafunzo ya Kimkakati",
-    complianceFootnote: "Takwimu za ukaguzi zinalingana na rekodi za Hazina ya Kitaifa ya Kenya",
+    complianceFootnote: "Takwimu zinalingana na rekodi za PSRA, Hazina Sacco na IPSAS / PFM Act",
 
     // Hero Text
-    heroSubtitle: "Mageuzi ya Kisitiri, Ukali wa Udhibiti, na Uboreshaji wa Kitaasisi Usioyumba.",
+    heroSubtitle: "Uongozi wa Kimkakati, Utawala Bora na Usimamizi wa Fedha za Umma.",
     heroTitle: "Philip Leakey Okello",
-    heroDesc: "Mbunifu wa ngazi ya kitaifa kwa karibu miongo miwili anayesimamia sekta ya usalama wa kibinafsi, akiimarisha muungano wa usalama wa taifa na uwajibikaji wa umma.",
-    viewDossier: "Soma Jalada la Utendaji",
+    heroDesc: "Mkurugenzi Mkuu / Afisa Mtendaji Mkuu wa Mamlaka ya Udhibiti wa Usalama wa Kibinafsi (PSRA) mwenye uzoefu wa zaidi ya muongo mmoja katika usimamizi wa fedha, sera na utawala wa taasisi.",
+    viewDossier: "Soma Kuhusu Mimi",
     viewCv: "Soma CV Rasmi",
 
     // Descriptions & Content Summaries
-    achievementsDesc: "Uongozi wa kweli unadhihirika kupitia uimara wa taasisi unaopimika. Rekodi ya Philip Leakey Okello inafafanuliwa na urari wa fedha wenye tija, mifumo salama ya usajili, na asasi kubwa ya wataalamu waliohitimu.",
+    achievementsDesc: "Uongozi uliopimwa kupitia udhibiti wa watoa huduma 3,000+ waliosajiliwa, usimamizi wa bajeti ya KSh 1.2B+ katika PSRA, na uongozi wa bodi katika mali za KSh 10B+.",
     philosophyTitle: "Falsafa ya Utawala wa Udhibiti",
-    philosophyBody: "Udhibiti wa kweli sio tu kulazimisha sheria, bali ni kuweka mazingira ambayo uadilifu unakuwa mazoea ya kawaida, na huduma za umma zinatekelezwa kwa ubora wa kutabirika.",
-    newsletterDesc: "Pokea ripoti maalum ya kila robo mwaka, muhtasari wa kanuni, na updates za kikakati za uongozi, masoko ya mtaji ya Afrika, na usimamizi wa ulinzi.",
+    philosophyBody: "Nina shauku kubwa ya kuongoza mipango ya kimkakati inayowaimarisha utawala, kuboresha matokeo ya sera, na kuwezesha ukuaji endelevu wa sekta ya umma na ya kibinafsi.",
+    newsletterDesc: "Pokea ripoti maalum za kila robo mwaka kuhusu Kanuni za Usalama wa Kibinafsi 2024 na muhtasari wa utawala.",
     emailAddress: "Barua Pepe Rasmi",
     subscribeButton: "Omba Kujiandikisha",
     subscribing: "Kusajili...",
@@ -140,12 +140,12 @@ const translations: Record<Language, Record<string, string>> = {
     biography: "Biographie",
     governance: "Gouvernance & Conseil",
     policy: "Impact Politique",
-    publications: "Leadership d'Opinion",
-    credentials: "Références & Titres",
+    publications: "Publications & Médias",
+    credentials: "Titres & Formation",
     contact: "Contact",
     requestConsultation: "Demander Conseil",
     directLines: "Lignes de Contact Direct",
-    dossierLabel: "DOSSIER EXÉCUTIF ET DÉCLARATION STRATÉGIQUE",
+    dossierLabel: "DIRECTEUR GÉNÉRAL / CEO · PSRA · ACCA, IIAK",
     readTime: "Temps de lecture",
     minRead: "Min de lecture",
     backToTop: "Retour en Haut",
@@ -176,20 +176,20 @@ const translations: Record<Language, Record<string, string>> = {
     directHandshakes: "Contact Professionnel Direct",
     newsletterBrief: "BULLETIN EXÉCUTIF ÉLÉGANT",
     subscribeTitle: "Abonnez-vous aux Perspectives Stratégiques",
-    complianceFootnote: "Les indices d'audit s'alignent sur les rapports publics du Trésor National du Kenya",
+    complianceFootnote: "Données conformes aux dossiers officiels PSRA, Hazina Sacco et normes IPSAS / PFM",
 
     // Hero Text
-    heroSubtitle: "Réforme Systémique, Rigueur Réglementaire et Modernisation Institutionnelle.",
+    heroSubtitle: "Leadership Stratégique, Gouvernance et Gestion Financière Publique.",
     heroTitle: "Philip Leakey Okello",
-    heroDesc: "Architecte d'État de près de deux décennies, dirigeant réglementaire de premier plan supervisant le secteur de la sécurité privée, alliant intégration sécuritaire et transparence publique.",
-    viewDossier: "Consulter le Dossier Executif",
+    heroDesc: "Directeur Général de l'Autorité de Régulation de la Sécurité Privée (PSRA), fort de plus d'une décennie d'expérience dans la gestion financière, la réforme politique et la transformation institutionnelle.",
+    viewDossier: "À Propos de Moi",
     viewCv: "Consulter le CV Officiel",
 
     // Descriptions & Content Summaries
-    achievementsDesc: "Le véritable leadership se traduit par une stabilité institutionnelle mesurable. Le bilan de Philip Leakey Okello se caractérise par des perspectives financières rigoureuses, des registres certifiés et de solides équipes formées aux standards.",
-    philosophyTitle: "La Philosophie de la Gouvernance Réglementaire",
-    philosophyBody: "La véritable gouvernance ne réside pas dans la simple application de règles, mais dans la création d'un environnement propice où l'intégrité devient naturelle et le service public brille d'une excellence prévisible.",
-    newsletterDesc: "Recevez nos rapports trimestriels exclusifs, résumés réglementaires et stratégies de gouvernance des marchés de capitaux africains et de la surveillance publique.",
+    achievementsDesc: "Mesuré sur plus d'une décennie de leadership public et d'administration : plus de 3 000 prestataires agréés régulés, plus de 1,2 Md KSh de budget annuel PSRA et plus de 10 Md KSh d'actifs supervisés.",
+    philosophyTitle: "Philosophie de Gouvernance",
+    philosophyBody: "Je suis passionné par la conduite d'initiatives stratégiques qui renforcent la gouvernance, améliorent les politiques publiques et favorisent une croissance durable.",
+    newsletterDesc: "Recevez des synthèses trimestrielles sur la réglementation de la sécurité privée 2024 et la gouvernance publique.",
     emailAddress: "Adresse E-mail Officielle",
     subscribeButton: "S'abonner au Bulletin",
     subscribing: "Inscription...",
@@ -244,7 +244,7 @@ const processQueue = async (target: string) => {
     });
     const data = await response.json();
     
-    if (data.success && Array.isArray(data.translatedTexts)) {
+    if (response.ok && data.success && Array.isArray(data.translatedTexts)) {
       const translationMap: Record<string, string> = {};
       uniqueTexts.forEach((text, index) => {
         const translated = data.translatedTexts[index] || text;
@@ -258,15 +258,14 @@ const processQueue = async (target: string) => {
         req.resolve(translationMap[req.text] || req.text);
       });
     } else {
-      // Fallback
+      const err = new Error(data?.message || "Translation service is currently unavailable.");
       queue.forEach((req) => {
-        req.resolve(req.text);
+        req.reject(err);
       });
     }
   } catch (error) {
-    console.warn("Batch translation request failed:", error);
     queue.forEach((req) => {
-      req.resolve(req.text);
+      req.reject(error);
     });
   }
 };
@@ -366,12 +365,19 @@ export function Translate({ children, className, as: Component = "span" }: Trans
     }
 
     setLoading(true);
-    translateText(children, language).then((result) => {
-      if (active) {
-        setTranslated(result || children);
-        setLoading(false);
-      }
-    });
+    translateText(children, language)
+      .then((result) => {
+        if (active) {
+          setTranslated(result || children);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setTranslated(children);
+          setLoading(false);
+        }
+      });
 
     return () => {
       active = false;

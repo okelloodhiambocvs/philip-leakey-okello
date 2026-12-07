@@ -3,86 +3,109 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import "dotenv/config";
 import express from "express";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import PDFDocument from "pdfkit";
 
 // Explicitly retrieve raw biography, achievements, and timeline to avoid ES module client-only imports
-const biographyIntro = "Philip Leakey Okello represents a rare caliber of institutional leadership—one defined by systemic reform, regulatory rigor, and an unwavering commitment to public trust. Over nearly two decades of state-level service, he has steered major public organizations through periods of profound operational modernization, converting regulatory mandates into high-yield social and economic governance structures.";
+const biographyIntro = "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining ACCA and IIAK professional credentials with ongoing PhD research in Business Management (Finance) at Moi University, I drive policy reforms, strengthen governance frameworks, and oversee multi-billion-shilling operations with institutional accountability.";
 
 const biographyJourney = [
   {
-    phase: "The Foundation of Fiscal Discipline",
-    title: "Assistant Accountant to Head of Finance",
-    description: "Philip's career began in the rigorous crucibles of public financial systems. Serving initially as an Assistant Accountant and ascending to Head of Finance, he established internal controls, spearheaded modern treasury practices, and oversaw the fiscal transparency of capital budgets. This early focus on financial architecture instilled a deep respect for resource stewardship, risk boundaries, and absolute transparency."
+    phase: "Financial Oversight & Resource Optimization (2013 - 2018)",
+    title: "NGO Coordination Board: Assistant Accountant to Accountant",
+    description: "Managed annual budgeting processes exceeding KSh 500 million under IPSAS and government reporting cycles. Engineered automated financial systems cutting month-end closing timelines by 10 business days, accelerated supplier payments by 12 business days, supported donor negotiations, and served on the taskforce implementing the Public Benefit Organization Act 2013."
   },
   {
-    phase: "Transition to Institutional Oversight",
-    title: "Director of Corporate Services",
-    description: "As Director of Corporate Services, Philip bridged the gap between financial compliance and enterprise strategy. He commanded diverse teams spanning legal, human capital, procurement, and information systems. He restructured administrative departments, modernized IT infrastructures to automate physical workflows, and designed long-range strategic plans aligned with national legislative frameworks."
+    phase: "Board Governance & Cooperative Resilience (2016 - 2023)",
+    title: "Non-Executive Director & Audit/Risk Chair, Hazina Sacco Society Ltd",
+    description: "Oversaw governance, risk management, and audit functions for a financial institution managing over KSh 10 billion in assets across 10 core branches. Served as Chair of the Audit and Risk Committee, guided financial restructuring delivering KSh 50 million in two-year cost savings, and championed SASRA compliance reforms."
   },
   {
-    phase: "National Executive Authority",
-    title: "Acting CEO to Chief Executive Officer",
-    description: "Appointed first as Acting CEO and subsequently verified as substantiative Chief Executive Officer, Philip inherited the responsibility of regulating vital security service sectors in Kenya. Under his stewardship, the regulator moved from passive oversight to active industry-wide standardization, digital certification, and rigorous policy enforcement. He has balanced national security protocols with private sector market growth, creating a template for regulatory transformation."
+    phase: "Institutional Transformation & Executive Authority (2019 - Present)",
+    title: "Head of Finance & Corporate Services to Director General / CEO, PSRA",
+    description: "Advanced across four executive mandates over seven years at the Private Security Regulatory Authority (PSRA)—from Head of Accounts and Finance (KSh 800M+ budgets), to Director of Corporate Services (150+ staff & Technical Working Group on Private Security Regulations 2024), to Acting CEO (KSh 1B+ budget, five-county forums, 40+ audit gaps closed), to substantive CEO overseeing 3,000+ licensed providers and KSh 1.2B+ annual budgets."
   }
 ];
 
-const legacyQuote = "True governance is not merely the enforcement of rules, but the creation of an environment where integrity becomes a natural default, and public services operate with predictable excellence.";
+const legacyQuote = "I am passionate about driving strategic initiatives that strengthen governance, improve policy outcomes, and enable sustainable public and private sector growth.";
 
 const achievements = [
-  { metric: "3,000+", label: "Secured Entities", context: "Security corporate operations monitored, vetted, and regulated nationwide to maintain national defense guidelines." },
-  { metric: "KSh 1.2B+", label: "Budget Oversight", context: "Cumulative public finance allocations managed and audited with immaculate accountability and flawless legal compliance." },
-  { metric: "100+", label: "Direct Executives Led", context: "Led inter-disciplinary cohorts of legal, compliance, finance, and technical experts toward unified institutional targets." },
-  { metric: "15+", label: "Years Governance Presence", context: "Guiding policy and public sector administration under three separate legislative cabinets." }
+  { metric: "3,000+", label: "Licensed Providers", context: "Private security service providers regulated nationwide under the Private Security Regulations 2024." },
+  { metric: "KSh 1.2B+", label: "PSRA Budget Oversight", context: "Annual operational budget managed as Accounting Officer with full IPSAS and PFM Act compliance." },
+  { metric: "KSh 10B+", label: "Sacco Assets Overseen", context: "Board governance & Audit Committee Chairmanship delivering KSh 50M in savings at Hazina Sacco." },
+  { metric: "150+", label: "Personnel Led", context: "Cross-functional leadership across Finance, ICT, Procurement, HR, Compliance, and Communications." }
 ];
 
 const timeline = [
   {
-    role: "Chief Executive Officer",
-    organization: "Private Security Regulatory Authority (PRSA)",
-    period: "2018 - Present",
-    description: "Appointed to spearhead the regulation, licensing, and structural modernization of Kenya’s private security sector. Philip leads a workforce of regulatory officers and manages over 3,000 corporate security providers, ensuring alignment with constitutional security mandates.",
+    role: "Director General / Chief Executive Officer",
+    organization: "Private Security Regulatory Authority (PSRA)",
+    period: "May 2025 - Present",
+    description: "Serving as Accounting Officer and Secretary to the Board of Management, leading national policies aligned with the Private Security Regulations 2024 across over 3,000 licensed providers.",
     keyImpacts: [
-      "Pioneered the digitization of the national corporate licensing system, reducing service delivery cycles from 90 days to 14 days.",
-      "Oversaw the introduction of a national biometric guard registration program, enhancing state records and security vetting of over 300,000 personnel.",
-      "Formulated and implemented structural training manuals for private guards, establishing a standardized code of conduct and human rights-based operating models.",
-      "Advised the Board of Directors on policy frameworks to integrate private providers with national disaster recovery and law enforcement operations."
+      "Leading development, implementation, and review of national policies under Private Security Regulations 2024 across 3,000+ licensed service providers.",
+      "Managing an annual operational budget exceeding KSh 1.2 billion across five functional departments under strict PFM Act controls.",
+      "Facilitating strategic Board sessions and governance documentation for over 20 formal annual board engagements as Board Secretary.",
+      "Mentoring over 100 personnel and aligning institutional KPIs through performance contracting and multi-agency partnerships."
     ]
   },
   {
     role: "Acting Chief Executive Officer",
-    organization: "Private Security Regulatory Authority",
-    period: "2016 - 2018",
-    description: "Formally charged to establish the foundational offices, regulatory processes, and policy directives for the newly created state corporation. Steered the agency through initial gazettement and stakeholder consensus-building.",
+    organization: "Private Security Regulatory Authority (PSRA)",
+    period: "July 2024 - May 2025",
+    description: "Spearheaded internal system modernization, annual statutory budgets exceeding KSh 1 billion, five-county public engagement forums, and risk-based regulatory audits.",
     keyImpacts: [
-      "Led the drafting of draft private security regulations, presenting to the Parliamentary Committee on Delegated Legislation.",
-      "Prepared and defended the Authority’s inaugural strategic plan and secured initial parliamentary funding allocations of KSh 250M.",
-      "Established the agency’s internal human resources, administrative, and data management systems, creating a robust framework for operational governance."
+      "Oversaw end-to-end preparation of annual budget proposals and statutory submissions exceeding KSh 1 billion.",
+      "Designed and facilitated large-scale public engagement forums across five counties to strengthen policy acceptance.",
+      "Led risk-based regulatory audits closing over 40 procedural and compliance gaps across operational departments."
     ]
   },
   {
-    role: "Director, Corporate Services",
-    organization: "State Corporations Registry & Regulatory Agencies",
-    period: "2011 - 2016",
-    description: "Directed auxiliary units including human capital, regulatory compliance, technology infrastructure, procurement, and corporate communication, ensuring corporate governance standards met National Treasury guidelines.",
+    role: "Director Corporate Services & Head of Accounts and Finance",
+    organization: "Private Security Regulatory Authority (PSRA)",
+    period: "May 2023 - June 2024",
+    description: "Led integrated operations across Finance, ICT, Procurement, HR, and Communications for 150+ staff while serving on the Technical Working Group on Private Security Regulations 2024.",
     keyImpacts: [
-      "Directed the integration of automated enterprise resource planning (ERP) systems, trimming administrative overhead by 22%.",
-      "Created a robust training matrix for middle-management, which increased staff audit compliance and legal accountability metrics to record-high levels.",
-      "Managed external strategic legal battles, protecting public land and asset allocations of state registries through collaborative litigation strategies."
+      "Key member of the Technical Working Group on Private Security Regulations 2024, bridging legal and operational gaps.",
+      "Directed financial policy reforms and audit strengthening eliminating significant audit exceptions under the PFM Act.",
+      "Redesigned procurement vendor tracking and supervised enterprise ICT adoption to digitize processes and strengthen cybersecurity."
     ]
   },
   {
-    role: "Head of Accounts and Finance / Senior Accountant",
-    organization: "Various Public Sector Institutions",
-    period: "2006 - 2011",
-    description: "Accountable for internal treasury control, annual financial planning, and external compliance reviews. Designed financial management frameworks and represented the management in parliamentary public accounts committee sessions.",
+    role: "Head of Accounts and Finance",
+    organization: "Private Security Regulatory Authority (PSRA)",
+    period: "2019 - April 2023",
+    description: "Designed PSRA's integrated financial control framework, directing annual budgets exceeding KSh 800 million and structured quarterly audits.",
     keyImpacts: [
-      "Supervised budget formulation and audit processes for high-impact capital projects with aggregate allocations exceeding KSh 1.2 Billion.",
-      "Pioneered early adoption of Integrated Financial Management Information Systems (IFMIS) ahead of mandatory treasury guidelines.",
-      "Received consecutive 'Unqualified' audit opinions from the Auditor-General, confirming flawless structural record-keeping."
+      "Directed annual budget management exceeding KSh 800 million aligned with National Treasury multi-year fiscal plans.",
+      "Delivered targeted IPSAS and financial compliance training elevating departmental standards across PSRA.",
+      "Strengthened inter-agency partnerships with the National Treasury, law enforcement, and security agencies."
+    ]
+  },
+  {
+    role: "Non-Executive Director & Audit/Risk Chair",
+    organization: "Hazina Sacco Society Limited",
+    period: "April 2016 - February 2023",
+    description: "Oversaw governance, risk management, and audit controls for a cooperative managing over KSh 10 billion in assets across 10 core branches.",
+    keyImpacts: [
+      "Served as Chair of the Audit and Risk Committee overseeing internal controls and external audit execution.",
+      "Guided financial restructuring strategies delivering KSh 50 million in cost reductions over two years across 10 branches.",
+      "Championed SASRA compliance reforms and co-developed HR succession planning and digital finance partnerships."
+    ]
+  },
+  {
+    role: "Accountant & Assistant Accountant",
+    organization: "Non-Governmental Organization (NGO) Coordination Board",
+    period: "March 2013 - August 2018",
+    description: "Managed annual budgets exceeding KSh 500 million under IPSAS, automated financial systems, and participated in implementing the PBO Act 2013.",
+    keyImpacts: [
+      "Implemented automated financial systems cutting month-end close by 10 business days and supplier payment timelines by 12 business days.",
+      "Served on the multi-stakeholder taskforce implementing the Public Benefit Organization Act 2013.",
+      "Coordinated financial system data migration and supported senior leadership in donor funding negotiations."
     ]
   }
 ];
@@ -115,13 +138,13 @@ async function startServer() {
   });
 
   // Lazy-initialization helper for Gemini client to prevent crashes if key is initially absent
-  let aiClient: any = null;
-  function getGeminiClient() {
+  let aiClient: GoogleGenAI | null = null;
+  function getGeminiClient(): GoogleGenAI | null {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return null;
+    }
     if (!aiClient) {
-      const apiKey = process.env.GEMINI_API_KEY;
-      if (!apiKey) {
-        throw new Error("GEMINI_API_KEY environment variable is required but missing. Please add it via Settings > Secrets.");
-      }
       aiClient = new GoogleGenAI({
         apiKey,
         httpOptions: {
@@ -190,9 +213,15 @@ async function startServer() {
       }
 
       // Fallback: Gemini Batch Translation
+      const ai = getGeminiClient();
+      if (!ai) {
+        return res.status(503).json({
+          success: false,
+          message: "Translation service is not configured. Please add GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+
       try {
-        const ai = getGeminiClient();
-        
         const prompt = `You are an expert diplomatic translator specialized in global governance, policy framework, public sector administration, and East African parastatals.
 Translate the following array of texts accurately, professionally, and eloquently into ${targetLangName} (ISO code: ${target}).
 Maintain the exact professional tone (academic, authoritative, and elegant) of the original texts.
@@ -203,13 +232,13 @@ Original Texts to Translate (as a JSON array of strings):
 ${JSON.stringify(texts)}`;
 
         const response = await ai.models.generateContent({
-          model: "gemini-3.5-flash",
+          model: "gemini-4-hydrogen",
           contents: prompt,
           config: {
             responseMimeType: "application/json",
             responseSchema: {
-              type: "ARRAY",
-              items: { type: "STRING" }
+              type: Type.ARRAY,
+              items: { type: Type.STRING }
             }
           }
         });
@@ -219,7 +248,11 @@ ${JSON.stringify(texts)}`;
         try {
           translatedTexts = JSON.parse(translatedText.trim());
         } catch (parseErr) {
-          console.warn("Failed to parse batch JSON response from Gemini, raw response:", translatedText);
+          console.error("Failed to parse batch JSON response from Gemini:", parseErr);
+          return res.status(502).json({
+            success: false,
+            message: "Translation service returned an invalid response format."
+          });
         }
 
         // Fill length mismatch with original values
@@ -229,11 +262,10 @@ ${JSON.stringify(texts)}`;
 
         return res.status(200).json({ success: true, translatedTexts: finalTranslations });
       } catch (error: any) {
-        console.warn("[WARN] Batch translation service error, using graceful fallback:", error.message);
-        return res.status(200).json({
+        console.error("[ERROR] Batch translation service failed:", error.message);
+        return res.status(502).json({
           success: false,
-          message: error.message || "Failed to contact translation service.",
-          translatedTexts: texts // Fallback to original texts
+          message: error.message || "Failed to contact translation service."
         });
       }
     }
@@ -275,9 +307,15 @@ ${JSON.stringify(texts)}`;
     }
 
     // Fallback: Gemini Single Translation
-    try {
-      const ai = getGeminiClient();
+    const ai = getGeminiClient();
+    if (!ai) {
+      return res.status(503).json({
+        success: false,
+        message: "Translation service is not configured. Please add GEMINI_API_KEY in Settings > Secrets."
+      });
+    }
 
+    try {
       const prompt = `You are an expert diplomatic translator specialized in global governance, policy framework, public sector administration, and East African parastatals.
 Translate the following text accurately, professionally, and eloquently into ${targetLangName} (ISO code: ${target}).
 Maintain the exact professional tone (academic, authoritative, and elegant) of the original text.
@@ -288,24 +326,23 @@ Original Text to Translate:
 ${text}`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash",
+        model: "gemini-4-hydrogen",
         contents: prompt,
       });
 
       const translated = response.text || text;
       return res.status(200).json({ success: true, translatedText: translated.trim() });
     } catch (error: any) {
-      console.warn("[WARN] Translation service error, using graceful fallback:", error.message);
-      return res.status(200).json({
+      console.error("[ERROR] Translation service failed:", error.message);
+      return res.status(502).json({
         success: false,
-        message: error.message || "Failed to contact translation service.",
-        translatedText: text // Fallback to original text gracefully on failure
+        message: error.message || "Failed to contact translation service."
       });
     }
   });
 
   // Server-side PDF generation endpoint with robust layout design
-  app.get("/api/download-cv", (req, res) => {
+  app.get(["/api/download-cv", "/api/generate-cv-pdf"], (req, res) => {
     try {
       const doc = new PDFDocument({
         size: "A4",
@@ -319,9 +356,9 @@ ${text}`;
 
       doc.pipe(res);
 
-      // Design Palette Definitions
-      const colorNavy = "#0F2744";
-      const colorGold = "#C9A227";
+      // Design Palette Definitions (aligned with official brand logo)
+      const colorNavy = "#062457";
+      const colorGold = "#F26D00";
       const colorCharcoal = "#333333";
       const colorGray = "#555555";
       const colorLightGray = "#EEEEEE";
@@ -335,27 +372,27 @@ ${text}`;
       doc.fillColor(colorNavy)
          .font("Times-Bold")
          .fontSize(24)
-         .text("PHILIP LEAKEY OKELLO, CPA-K", { characterSpacing: 1 });
+         .text("PHILIP LEAKEY OKELLO, ACCA, IIAK", { characterSpacing: 1 });
 
       doc.moveDown(0.2);
       doc.fillColor(colorGold)
          .font("Times-Bold")
          .fontSize(10)
-         .text("CHIEF EXECUTIVE OFFICER  |  PUBLIC SECTOR GOVERNANCE & COMPLIANCE EXPERT", { characterSpacing: 1.5 });
+         .text("DIRECTOR GENERAL / CEO, PSRA  |  STRATEGY, GOVERNANCE & POLICY LEADER", { characterSpacing: 1.5 });
 
       doc.moveDown(0.4);
       doc.fillColor(colorCharcoal)
          .font("Helvetica-Oblique")
          .fontSize(9)
-         .text("Nairobi Registry, Kenya   |   +254 726 140 245   |   info@leakeyokello.com   |   leakeyokello.com");
+         .text("Nairobi County, Kenya   |   +254 726 140 245   |   info@leakeyokello.com   |   linkedin.com/in/phillip-leakey");
 
       // Header separation line
       doc.moveDown(0.6);
       doc.strokeColor(colorGold).lineWidth(1).moveTo(56, doc.y).lineTo(doc.page.width - 56, doc.y).stroke();
       doc.moveDown(1);
 
-      // 3. Section I: Executive Summary
-      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("I. EXECUTIVE PROFILE & LEADERSHIP STATURE", { underline: false });
+      // Executive Summary
+      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("EXECUTIVE PROFILE & LEADERSHIP STATURE", { underline: false });
       doc.moveDown(0.4);
       doc.fillColor(colorCharcoal).font("Helvetica").fontSize(9.5).lineGap(4).text(biographyIntro, { align: "justify" });
       doc.moveDown(0.8);
@@ -372,8 +409,8 @@ ${text}`;
       doc.y = quoteY + 55; // Reset doc.y manually after fixed-size rect positioning
       doc.moveDown(0.6);
 
-      // 4. Section II: Key Fiduciary & Governance Achievements
-      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("II. KEY INSTITUTIONAL ACHIEVEMENTS");
+      // Key Institutional Achievements
+      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("KEY INSTITUTIONAL ACHIEVEMENTS");
       doc.moveDown(0.5);
 
       // Render Achievements in a 2-Column Table Grid
@@ -403,8 +440,8 @@ ${text}`;
 
       doc.moveDown(0.8);
 
-      // 5. Section III: Public Leadership Chronology
-      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("III. PROFESSIONAL CHRONOLOGY & SYSTEMIC IMPACT");
+      // Professional Chronology
+      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("PROFESSIONAL CHRONOLOGY & SYSTEMIC IMPACT");
       doc.moveDown(0.5);
 
       timeline.forEach((role) => {
@@ -456,7 +493,7 @@ ${text}`;
         doc.moveDown(0.6);
       });
 
-      // 6. Section IV: Biography Journey Milestones
+      // Biography Journey Milestones
       if (doc.y > doc.page.height - 100) {
         doc.addPage();
         doc.rect(0, 0, doc.page.width, 10).fill(colorNavy);
@@ -464,7 +501,7 @@ ${text}`;
         doc.moveDown(2);
       }
 
-      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("IV. REGULATORY JOURNEY & KEY HIGHLIGHTS");
+      doc.fillColor(colorNavy).font("Times-Bold").fontSize(12).text("REGULATORY JOURNEY & KEY HIGHLIGHTS");
       doc.moveDown(0.5);
 
       biographyJourney.forEach((phase) => {

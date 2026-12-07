@@ -435,7 +435,7 @@ export default function FooterResourceModal({ type, onClose }: FooterResourceMod
                         <div className="w-full h-48 bg-slate-100 dark:bg-[#07121f] flex flex-col items-center justify-center border border-dashed border-gold-exec/30 mb-4 p-4 text-center">
                           <span className="text-[9px] font-mono text-gold-exec uppercase font-bold tracking-widest">VOLUME I</span>
                           <h4 className="font-serif text-xs font-bold uppercase mt-2 text-navy-dark dark:text-slate-200">The Sovereign Vanguard</h4>
-                          <span className="text-[8px] font-mono text-slate-gray/50 uppercase mt-4">University of Nairobi Press</span>
+                          <span className="text-[8px] font-mono text-slate-gray/50 uppercase mt-4">Moi University Governance Press</span>
                         </div>
                         <h4 className="font-serif text-sm font-bold text-navy-dark dark:text-slate-200">The Sovereign Vanguard: Modernizing Public Security Corporations in East Africa</h4>
                         <p className="text-[11px] text-charcoal-wood/70 dark:text-slate-400 mt-2 leading-relaxed">
@@ -453,7 +453,7 @@ export default function FooterResourceModal({ type, onClose }: FooterResourceMod
                         <div className="w-full h-48 bg-slate-100 dark:bg-[#07121f] flex flex-col items-center justify-center border border-dashed border-gold-exec/30 mb-4 p-4 text-center">
                           <span className="text-[9px] font-mono text-gold-exec uppercase font-bold tracking-widest">VOLUME II</span>
                           <h4 className="font-serif text-xs font-bold uppercase mt-2 text-navy-dark dark:text-slate-200">Auditing the Treasury</h4>
-                          <span className="text-[8px] font-mono text-slate-gray/50 uppercase mt-4">ICPAK Academic Editions</span>
+                          <span className="text-[8px] font-mono text-slate-gray/50 uppercase mt-4">ACCA &amp; Public Finance Series</span>
                         </div>
                         <h4 className="font-serif text-sm font-bold text-navy-dark dark:text-slate-200">Auditing the Treasury: A Board Director's Manual on the PFM Act 2012</h4>
                         <p className="text-[11px] text-charcoal-wood/70 dark:text-slate-400 mt-2 leading-relaxed">
@@ -620,7 +620,7 @@ export default function FooterResourceModal({ type, onClose }: FooterResourceMod
                     </div>
 
                     <div className="p-6 bg-white dark:bg-[#0c1a2c] border border-navy-dark/10 dark:border-white/5">
-                      <span className="text-[9px] font-mono text-gold-exec uppercase block font-bold">ICPAK GOVERNANCE DIGEST</span>
+                      <span className="text-[9px] font-mono text-gold-exec uppercase block font-bold">ACCA &amp; IIAK GOVERNANCE DIGEST</span>
                       <h4 className="font-serif text-base font-bold text-navy-dark dark:text-white mt-1">PFM Act Compliance: Navigating Sovereign Accounting Risks in Parastatal Auditing</h4>
                       <p className="text-xs text-charcoal-wood/70 dark:text-slate-400 mt-3 leading-relaxed">
                         An examination of systematic risk vectors in sub-Saharan public treasury units. Recommeding structural approaches to digital cash auditing, invoice registries, and strategic allocation controls that satisfy aggressive oversight structures.
@@ -922,7 +922,7 @@ export default function FooterResourceModal({ type, onClose }: FooterResourceMod
                       <strong>1. State Tariffs and Application Fees:</strong> All developmental registration fees structure, corporate compliance license tariffs, and municipal security vetting fees processed via this registry or parastatal portals are legally subject to the Public Finance Management (PFM) Act 2012 of the National Treasury. Once processed, all state collections are legally non-refundable.
                     </p>
                     <p>
-                      <strong>2. Scholastic Literature Purchases:</strong> Academic monographs, research papers, abstract access keys, and educational resources purchased directly via ICPAK or local university presses are final. In cases of physical damage during shipping transit coordinates, we will replace the damaged publications with authenticated replacement copies.
+                      <strong>2. Scholastic Literature Purchases:</strong> Academic monographs, research papers, abstract access keys, and educational resources distributed via university or professional accounting presses are final. In cases of physical damage during shipping transit, we will replace the damaged publications with authenticated replacement copies.
                     </p>
                     <p>
                       <strong>3. Speaking Honorariums and Cancellations:</strong> Executive speaking retainers and seminar honorariums are subject to bilateral agreements. If the Office of Philip Leakey Okello postpones an engagement due to national emergency crises, the retainer will be reprogrammed to the subsequent available calendar slots.
