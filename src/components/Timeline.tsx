@@ -33,16 +33,13 @@ export default function Timeline({
   if (mode === "home") {
     return (
       <section id="timeline" className="scroll-mt-32 pt-4 space-y-12">
-        {/* Section 1: Concise Journey Mention + Link to Full Biography */}
+        {/* Section 1: Concise Journey Mention + Explore More Button */}
         <div className="space-y-6">
           <div>
-            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-              <Translate>CAREER PROGRESSION &amp; SYSTEMIC IMPACT</Translate>
-            </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
-              <Translate>My Journey Across Public Finance, Boards &amp; Regulation</Translate>
+              <Translate>Career Progression &amp; Systemic Impact</Translate>
             </h2>
-            <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
               <Translate>
                 Progressive executive stewardship spanning cooperative board audit governance at Hazina Sacco Society Limited and national regulatory transformation at the Private Security Regulatory Authority (PSRA).
               </Translate>
@@ -65,23 +62,20 @@ export default function Timeline({
           <div>
             <button
               onClick={navigateToBiography}
-              className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-xs font-sans font-bold uppercase tracking-wider px-5 py-2.5 transition-colors cursor-pointer"
+              className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-bold uppercase tracking-wider px-4 py-2 transition-colors cursor-pointer"
             >
-              <Translate>Read Full Journey in Biography</Translate>
+              <Translate>Explore More</Translate>
             </button>
           </div>
         </div>
 
-        {/* Section 2: Concise Executive Roles Mention + Link to Full Biography */}
+        {/* Section 2: Concise Executive Roles Mention + Explore More Button */}
         <div id="systemic-impact" className="scroll-mt-32 space-y-6">
           <div>
-            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-1">
-              <Translate>HISTORIC SYSTEMIC IMPACT</Translate>
-            </p>
             <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#062457] dark:text-white tracking-tight mb-2">
               <Translate>Executive Roles &amp; Institutional Milestones</Translate>
             </h3>
-            <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
               <Translate>
                 Key executive and board leadership mandates held across national regulatory governance and cooperative finance. Explore complete role responsibilities in the Biography section.
               </Translate>
@@ -97,7 +91,7 @@ export default function Timeline({
                 <p className="text-xs font-sans font-semibold text-[#F26D00] mt-0.5">
                   <Translate>{role.organization}</Translate>
                 </p>
-                <p className="text-xs font-mono text-[#64748B] dark:text-slate-400 mt-0.5 tabular-nums">
+                <p className="text-xs font-mono text-[#062457]/70 dark:text-slate-300 mt-0.5 tabular-nums">
                   <Translate>{role.period}</Translate>
                 </p>
               </div>
@@ -107,9 +101,9 @@ export default function Timeline({
           <div>
             <button
               onClick={navigateToBiography}
-              className="bg-[#062457]/10 dark:bg-white/10 hover:bg-[#F26D00] hover:text-white text-[#062457] dark:text-white text-xs font-sans font-bold uppercase tracking-wider px-5 py-2.5 transition-colors cursor-pointer"
+              className="bg-[#062457]/10 dark:bg-white/10 hover:bg-[#F26D00] hover:text-white text-[#062457] dark:text-white text-[11px] font-sans font-bold uppercase tracking-wider px-4 py-2 transition-colors cursor-pointer"
             >
-              <Translate>Explore Detailed Roles in Biography</Translate>
+              <Translate>Explore More</Translate>
             </button>
           </div>
         </div>
@@ -121,13 +115,10 @@ export default function Timeline({
   return (
     <section id="timeline" className="scroll-mt-32 pt-4 space-y-12">
       <div>
-        <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-          <Translate>CAREER PROGRESSION &amp; SYSTEMIC IMPACT</Translate>
-        </p>
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
-          <Translate>My Journey Across Public Finance, Boards &amp; Regulation</Translate>
+          <Translate>Career Progression &amp; Systemic Impact</Translate>
         </h2>
-        <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+        <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
           <Translate>
             Over a decade of progressive executive leadership across national security regulation, cooperative board governance, and public financial management.
           </Translate>
@@ -151,7 +142,7 @@ export default function Timeline({
               </div>
 
               <div className="md:col-span-7">
-                <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+                <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
                   <Translate>{item.description}</Translate>
                 </p>
               </div>
@@ -163,9 +154,6 @@ export default function Timeline({
       {/* Full Interactive Role Explorer */}
       <div id="systemic-impact" className="scroll-mt-32 space-y-6">
         <div>
-          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-1">
-            <Translate>HISTORIC SYSTEMIC IMPACT</Translate>
-          </p>
           <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#062457] dark:text-white tracking-tight">
             <Translate>Executive Roles &amp; Institutional Milestones</Translate>
           </h3>
@@ -188,10 +176,10 @@ export default function Timeline({
                   <span className="block font-serif text-lg font-bold leading-snug">
                     <Translate>{role.role}</Translate>
                   </span>
-                  <p className={`text-xs font-sans font-semibold mt-1 ${isActive ? "text-[#FF851B]" : "text-[#4A5568] dark:text-slate-300"}`}>
+                  <p className={`text-xs font-sans font-semibold mt-1 ${isActive ? "text-[#FF851B]" : "text-[#062457]/80 dark:text-slate-300"}`}>
                     <Translate>{role.organization}</Translate>
                   </p>
-                  <p className={`text-xs font-mono mt-1 tabular-nums ${isActive ? "text-slate-300" : "text-[#64748B] dark:text-slate-400"}`}>
+                  <p className={`text-xs font-mono mt-1 tabular-nums ${isActive ? "text-slate-200" : "text-[#062457]/70 dark:text-slate-300"}`}>
                     <Translate>{role.period}</Translate>
                   </p>
                 </button>
@@ -224,7 +212,7 @@ export default function Timeline({
                     </span>
                   </div>
 
-                  <p className="text-sm font-sans text-[#2D3748] dark:text-slate-200 leading-relaxed mb-6">
+                  <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-200 leading-relaxed mb-6">
                     <Translate>{careerTimeline[activeRoleIndex].description}</Translate>
                   </p>
 
@@ -236,7 +224,7 @@ export default function Timeline({
                       {careerTimeline[activeRoleIndex].keyImpacts.map((impact, impIdx) => (
                         <li
                           key={impIdx}
-                          className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed"
+                          className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed"
                         >
                           <Translate>{impact}</Translate>
                         </li>

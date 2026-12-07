@@ -22,9 +22,6 @@ export default function MediaGallery() {
       <div>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-              OFFICIAL PHOTOGRAPHY &amp; ENGAGEMENTS
-            </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
               Executive Gallery
             </h2>
@@ -35,7 +32,7 @@ export default function MediaGallery() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 text-xs font-sans font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 text-[11px] font-sans font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                   activeCategory === cat
                     ? "bg-[#062457] dark:bg-[#F26D00] text-white"
                     : "text-[#062457] dark:text-white bg-[#062457]/5 dark:bg-white/5 hover:text-[#F26D00]"
@@ -59,7 +56,7 @@ export default function MediaGallery() {
                 />
               </div>
               <figcaption className="pt-4">
-                <p className="text-xs font-sans text-[#64748B] dark:text-slate-400 mb-1">
+                <p className="text-xs font-sans text-[#062457]/70 dark:text-slate-300 mb-1">
                   <span className="text-[#F26D00] font-semibold mr-2">{item.event}</span>
                   <span className="tabular-nums">{item.year}</span>
                 </p>
@@ -75,13 +72,10 @@ export default function MediaGallery() {
       {/* Speaking & Public Engagements Log */}
       <div id="engagements-log" className="scroll-mt-32">
         <div className="mb-8">
-          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-            PUBLIC ENGAGEMENTS &amp; FORUMS
-          </p>
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
             Media &amp; Speaking
           </h2>
-          <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
             Keynote sessions, multi-county public participation forums, and inter-governmental regulatory briefings across Kenya.
           </p>
         </div>
@@ -93,14 +87,14 @@ export default function MediaGallery() {
               className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div className="flex-1">
-                <p className="text-xs font-sans text-[#64748B] dark:text-slate-400 mb-1">
+                <p className="text-xs font-sans text-[#062457]/70 dark:text-slate-300 mb-1">
                   <span className="font-semibold text-[#F26D00] uppercase tracking-wider mr-2">Forum</span>
                   <span className="tabular-nums">{evt.date}</span>
                 </p>
                 <h3 className="font-serif text-xl font-bold text-[#062457] dark:text-white mb-1">
                   {evt.title}
                 </h3>
-                <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300">
+                <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300">
                   {evt.event}
                 </p>
               </div>

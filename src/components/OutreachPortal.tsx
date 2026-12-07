@@ -79,13 +79,10 @@ export default function OutreachPortal() {
       <div>
         {/* Editorial Title */}
         <div className="max-w-3xl mb-10">
-          <span className="block text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-3">
-            GLOBAL OUTREACH PORTAL &amp; TRANSLATOR
-          </span>
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight leading-snug">
             Outreach Broadcast Translator
           </h2>
-          <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 mt-3 leading-relaxed">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 mt-3 leading-relaxed">
             Expand African parastatal collaboration and international diplomatic relationships. Prepare and translate state directives, board briefs, and stakeholder memorandum instantly between English, Swahili, and French.
           </p>
         </div>
@@ -183,7 +180,7 @@ export default function OutreachPortal() {
                 <button
                   onClick={handleTranslate}
                   disabled={isLoading || !inputText.trim()}
-                  className="w-full bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-xs font-sans font-bold tracking-widest uppercase py-3.5 flex items-center justify-center cursor-pointer disabled:opacity-50 transition-colors"
+                  className="w-full bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-bold tracking-widest uppercase py-2.5 flex items-center justify-center cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isLoading ? "Executing Translation..." : "Perform Diplomatic Translation"}
                 </button>
@@ -251,7 +248,7 @@ export default function OutreachPortal() {
                         {translatedResult}
                       </p>
                       
-                      <div className="mt-6 flex items-center justify-between text-[11px] font-sans text-[#64748B] dark:text-slate-400">
+                      <div className="mt-6 flex items-center justify-between text-[11px] font-sans text-[#062457]/70 dark:text-slate-300">
                         <span className="text-[#F26D00] dark:text-[#FF851B] font-semibold">Verified translation</span>
                         <span>Target: {targetLang.toUpperCase()}</span>
                       </div>
@@ -261,7 +258,7 @@ export default function OutreachPortal() {
                       key="empty"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="py-12 text-[#64748B] dark:text-slate-400"
+                      className="py-12 text-[#062457]/70 dark:text-slate-300"
                     >
                       <p className="text-sm font-sans max-w-sm leading-relaxed">
                         Select a preset directive template or draft custom memorandum on the left, choose your target language, and run the diplomatic translation.
@@ -272,7 +269,7 @@ export default function OutreachPortal() {
               </div>
 
               {/* Fiduciary Stature Footer Note */}
-              <div className="mt-6 text-[10px] font-sans text-[#64748B] dark:text-slate-400 uppercase tracking-widest">
+              <div className="mt-6 text-[10px] font-sans text-[#062457]/70 dark:text-slate-300 uppercase tracking-widest">
                 <span>Aligned with National Security &amp; Corporate Compliance Directives</span>
               </div>
 

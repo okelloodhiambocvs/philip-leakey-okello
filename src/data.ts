@@ -36,9 +36,11 @@ export interface AchievementItem {
 export interface PublicationItem {
   id: string;
   title: string;
-  type: "Policy Paper" | "White Paper" | "Analysis" | "Opinion";
+  type: "Journal Article" | "Policy Paper" | "White Paper" | "Analysis" | "Opinion";
   publisher: string;
   date: string;
+  authors?: string;
+  url?: string;
   summary: string;
   tags: string[];
 }
@@ -78,7 +80,7 @@ export const biographyNarrative = {
   intro:
     "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining deep expertise in finance, regulatory compliance, and operational leadership, backed by ACCA and IIAK credentials and ongoing doctoral research in Business Management (Finance) at Moi University, I lead national policy reforms, strengthen governance frameworks, and deliver sustainable organizational impact across multi-billion-shilling portfolios.",
   fullBioParagraphs: [
-    "Based in Nairobi County, Kenya, my career spans over a decade of public financial management, cooperative board stewardship, and national security regulation. Educated with an honours Bachelor of Science in Accounting and Business Management from Oxford Brookes University (2010 to 2014) and a Master of Business Administration in Accounting from Moi University (2017 to 2023), I am currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University.",
+    "Based in Nairobi County, Kenya, my career spans over a decade of public financial management, cooperative board stewardship, and national security regulation. Educated with an honours Bachelor of Science in Accounting and Business Management from Oxford Brookes University (2010 to 2014) and a Master of Business Administration in Accounting from Moi University (2017 to 2023), I am currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University. Alongside executive leadership, I actively contribute to empirical finance scholarship, having co-authored the peer-reviewed journal study 'Liquidity Management Risks and Financial Performance of Tier-1 Savings and Credit Cooperatives (SACCOs) in Kenya' in the Journal of Finance, Accounting and Entrepreneurship (Vol. 3, No. 1, 2026).",
     "From April 2016 to February 2023, I served as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, guiding corporate governance, enterprise risk controls, and external audit execution for a leading financial cooperative overseeing significant member assets across 10 core branches. During this board tenure, we delivered structured multi-year cost reductions and earned regulatory benchmark recognition under SASRA.",
     "Since joining the Private Security Regulatory Authority (PSRA) in 2019, I have advanced through four progressive executive mandates: Head of Accounts and Finance (2019 to April 2023), Director of Corporate Services & Head of Accounts and Finance (May 2023 to June 2024), Acting Chief Executive Officer (July 2024 to May 2025), and currently substantive Director General / Chief Executive Officer from May 2025. Today I serve as Accounting Officer and Secretary to the Board of Management, overseeing national regulatory alignment with the Private Security Regulations 2024 across Kenya.",
   ],
@@ -235,13 +237,25 @@ export const keyAchievements: AchievementItem[] = [];
 
 export const publicationsArchive: PublicationItem[] = [
   {
+    id: "pub-jfae-156",
+    title: "Liquidity Management Risks and Financial Performance of Tier-1 Savings and Credit Cooperatives (SACCOs) in Kenya",
+    type: "Journal Article",
+    publisher: "Journal of Finance, Accounting and Entrepreneurship (JFAE), Vol. 3, No. 1, pp. 27–41",
+    date: "2026",
+    authors: "Philip Leakey Okello & Peter Mwai Kinuthia",
+    url: "https://jurnal.glowscien.com/index.php/JFAE/article/view/156",
+    summary:
+      "Co-authored peer-reviewed study evaluating how liquidity risk structures and financial indicators influence the long-term financial performance and stability of Tier-1 deposit-taking SACCOs in Kenya.",
+    tags: ["Finance", "Journal Article", "Corporate Governance", "Risk Management"],
+  },
+  {
     id: "pub-1",
     title: "Operationalizing Private Security Regulations 2024: Compliance, Standards & National Synergy",
     type: "Policy Paper",
     publisher: "PSRA Regulatory Policy Series",
     date: "2025",
     summary:
-      "An executive policy brief examining how structured regulatory frameworks, continuous inspection audits, and multi-agency coordination align over 3,000 licensed private security providers with national safety objectives.",
+      "An executive policy brief examining how structured regulatory frameworks, continuous inspection audits, and multi-agency coordination align licensed private security providers with national safety objectives.",
     tags: ["Regulation", "National Security", "Policy Design"],
   },
   {
@@ -251,17 +265,17 @@ export const publicationsArchive: PublicationItem[] = [
     publisher: "ACCA & Public Sector Finance Forum",
     date: "2024",
     summary:
-      "A practical governance guide for Accounting Officers and Audit Committees detailing internal control systems, multi-year fiscal planning, risk-based audits, and expenditure optimization across billion-shilling public budgets.",
+      "A practical governance guide for Accounting Officers and Audit Committees detailing internal control systems, multi-year fiscal planning, risk-based audits, and expenditure optimization across public budgets.",
     tags: ["Finance", "Auditing", "State Corporations", "PFM Act"],
   },
   {
     id: "pub-3",
-    title: "Cooperative Governance & Risk Restructuring: Lessons from Ten-Billion-Shilling Sacco Portfolios",
+    title: "Cooperative Governance & Risk Restructuring: Lessons from Sacco Portfolios",
     type: "Analysis",
     publisher: "Journal of Corporate Governance & Finance Studies",
     date: "2023",
     summary:
-      "Grounded in nearly seven years of board audit leadership, this study explores how Audit & Risk Committees can deliver tens of millions in structural cost savings while strengthening SASRA regulatory adherence and digital financial inclusion.",
+      "Grounded in nearly seven years of board audit leadership, this study explores how Audit & Risk Committees can deliver structural cost efficiencies while strengthening SASRA regulatory adherence and digital financial inclusion.",
     tags: ["Finance", "Corporate Governance", "Risk Management"],
   },
 ];
@@ -310,6 +324,14 @@ export const educatorMemberships = {
         "Trained in Quality Management System (QMS) ISO 9001:2008 Internal Auditing and International Computer Driving License (ICDL) I & II.",
     },
   ],
+  peerReviewedResearch: {
+    title: "Liquidity Management Risks and Financial Performance of Tier-1 Savings and Credit Cooperatives (SACCOs) in Kenya",
+    authors: "Philip Leakey Okello & Peter Mwai Kinuthia (Moi University)",
+    journal: "Journal of Finance, Accounting and Entrepreneurship (JFAE), Vol. 3, No. 1 (2026), pp. 27–41",
+    summary:
+      "Peer-reviewed empirical panel-data study examining how liquidity risk structures and financial ratios influence the financial performance, resilience, and sustainability of Tier-1 deposit-taking SACCOs in Kenya.",
+    url: "https://jurnal.glowscien.com/index.php/JFAE/article/view/156",
+  },
 };
 
 export const mediaSpeakingEvents = [
@@ -503,11 +525,19 @@ export const siteSearchIndex: SearchIndexItem[] = [
   },
   {
     id: "search-credentials",
-    title: "Academic Credentials, ACCA, IIAK & Profile PDF",
+    title: "Academic Credentials, ACCA, IIAK & Published Research",
     category: "About Us · Credentials",
-    snippet: "PhD Business Management (Finance) & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, QMS ISO 9001, and downloadable CV.",
+    snippet: "PhD Business Management (Finance) & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, QMS ISO 9001, and peer-reviewed JFAE journal publication on Tier-1 SACCO liquidity risk.",
     page: "credentials",
     anchor: "credentials",
+  },
+  {
+    id: "search-jfae-journal",
+    title: "Liquidity Management Risks and Financial Performance of Tier-1 SACCOs in Kenya (JFAE, 2026)",
+    category: "Credentials · Peer-Reviewed Journal",
+    snippet: "Co-authored by Philip Leakey Okello and Peter Mwai Kinuthia in the Journal of Finance, Accounting and Entrepreneurship (Vol. 3, No. 1, 2026).",
+    page: "credentials",
+    anchor: "published-research",
   },
   {
     id: "search-contact",

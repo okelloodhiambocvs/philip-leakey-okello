@@ -46,13 +46,6 @@ export default function NewsletterBrief() {
     >
       <div className="py-2">
         <div className="mb-6">
-          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-            {language === "sw"
-              ? "UTUMAJI WA KIKAKATI"
-              : language === "fr"
-              ? "DÉPÊCHE DE RENSEIGNEMENT"
-              : "EXECUTIVE DISPATCH"}
-          </p>
           <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#062457] dark:text-white tracking-tight">
             {language === "sw"
               ? "Muhtasari wa Utendaji"
@@ -60,7 +53,7 @@ export default function NewsletterBrief() {
               ? "Le Bulletin Exécutif"
               : "Subscribe to The Executive Brief"}
           </h2>
-          <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 mt-2 leading-relaxed">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 mt-2 leading-relaxed">
             {language === "sw"
               ? "Pokea muhtasari wa robo mwaka wa udhibiti, ufahamu wa kisheria wa mashirika ya umma ya Afrika Mashariki, ukaguzi wa utawala wa sekta ya umma, na waraka za uongozi zilizojumuishwa na Ofisi ya Philip Leakey Okello."
               : language === "fr"
@@ -71,14 +64,14 @@ export default function NewsletterBrief() {
 
         {status === "success" ? (
           <div className="py-2">
-            <h3 className="text-xs font-sans font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+            <h3 className="text-xs font-sans font-bold text-[#F26D00] dark:text-[#FF851B] uppercase tracking-wider">
               {language === "sw"
                 ? "Usajili Umekamilika"
                 : language === "fr"
                 ? "Inscription Enregistrée"
                 : "Subscription Registered"}
             </h3>
-            <p className="text-xs text-[#2D3748] dark:text-slate-200 font-sans mt-1">
+            <p className="text-xs text-[#062457]/90 dark:text-slate-200 font-sans mt-1">
               {language === "sw"
                 ? "Asante. Barua pepe yako imesajiliwa kikamilifu katika hifadhidata yetu ya kiutendaji ya serikali."
                 : language === "fr"
@@ -103,14 +96,14 @@ export default function NewsletterBrief() {
                     : "Enter official email address"
                 }
                 aria-label="Official Email Address"
-                className="w-full px-4 py-3 bg-[#F5F7FA] dark:bg-white/5 text-sm font-sans text-[#062457] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#F26D00]"
+                className="w-full px-4 py-2 bg-[#F5F7FA] dark:bg-white/5 text-sm font-sans text-[#062457] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#F26D00]"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "loading"}
-              className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-xs font-sans font-semibold tracking-wider uppercase px-7 py-3 transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50 whitespace-nowrap"
+              className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-semibold tracking-wider uppercase px-5 py-2 transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50 whitespace-nowrap"
             >
               <span>
                 {status === "loading"
@@ -133,7 +126,7 @@ export default function NewsletterBrief() {
           <p className="text-xs font-sans text-red-700 dark:text-red-400 mt-3">{message}</p>
         )}
 
-        <div className="mt-4 text-xs font-sans text-[#64748B] dark:text-slate-400">
+        <div className="mt-4 text-xs font-sans text-[#062457]/70 dark:text-slate-300">
           <span>Confidential correspondence. Unsubscribe at any time.</span>
         </div>
       </div>

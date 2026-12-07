@@ -248,7 +248,7 @@ export default function Navigation({
                     setIsSearchFocused(true);
                   }}
                   placeholder="Search..."
-                  className="w-full h-10 px-3.5 text-xs font-sans bg-[#F5F7FA] dark:bg-[#062457]/70 text-[#062457] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#F26D00]"
+                  className="w-full h-10 px-3.5 text-xs font-sans bg-[#F5F7FA] dark:bg-[#062457]/70 text-[#062457] dark:text-white placeholder:text-[#062457]/50 dark:placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#F26D00]"
                 />
                 <button
                   type="submit"
@@ -286,13 +286,13 @@ export default function Navigation({
                           <span className="block font-serif text-sm font-bold text-[#062457] dark:text-white mt-0.5">
                             {result.title}
                           </span>
-                          <span className="block text-xs font-sans text-[#4A5568] dark:text-slate-300 line-clamp-2 mt-0.5">
+                          <span className="block text-xs font-sans text-[#062457]/80 dark:text-slate-300 line-clamp-2 mt-0.5">
                             {result.snippet}
                           </span>
                         </button>
                       ))
                     ) : (
-                      <div className="px-4 py-3 text-xs font-sans text-[#4A5568] dark:text-slate-300">
+                      <div className="px-4 py-3 text-xs font-sans text-[#062457]/80 dark:text-slate-300">
                         No matching sections found for &ldquo;{searchQuery}&rdquo;.
                       </div>
                     )}
@@ -367,7 +367,7 @@ export default function Navigation({
                       </button>
                     ))
                   ) : (
-                    <p className="text-xs text-[#4A5568] dark:text-slate-300">
+                    <p className="text-xs text-[#062457]/80 dark:text-slate-300">
                       No matching sections found.
                     </p>
                   )}

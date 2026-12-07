@@ -129,7 +129,7 @@ export default function ExecutiveCv({ onClose }: ExecutiveCvProps) {
                       {role.period}
                     </span>
                   </div>
-                  <p className="text-xs font-sans font-extrabold text-[#4A5568] dark:text-slate-300 uppercase tracking-wider mb-4">
+                  <p className="text-xs font-sans font-extrabold text-[#062457]/80 dark:text-slate-300 uppercase tracking-wider mb-4">
                     {role.organization}
                   </p>
 
@@ -210,11 +210,30 @@ export default function ExecutiveCv({ onClose }: ExecutiveCvProps) {
               Selected Policy &amp; Research Briefs
             </h3>
             <div className="space-y-4">
-              {publicationsArchive.slice(0, 2).map((pub) => (
+              {publicationsArchive.slice(0, 3).map((pub) => (
                 <div key={pub.id}>
                   <h4 className="font-serif text-xs font-bold text-[#062457] dark:text-white">{pub.title}</h4>
-                  <p className="text-[11px] text-[#4A5568] dark:text-slate-300 leading-normal">{pub.summary}</p>
-                  <span className="text-[9px] font-mono text-[#F26D00] dark:text-[#FF851B] tracking-widest uppercase font-bold">{pub.publisher} • {pub.date}</span>
+                  {pub.authors && (
+                    <span className="block text-[10px] font-sans text-[#062457]/75 dark:text-slate-300 font-semibold mt-0.5">
+                      Authors: {pub.authors}
+                    </span>
+                  )}
+                  <p className="text-[11px] text-[#062457]/85 dark:text-slate-300 leading-normal">{pub.summary}</p>
+                  <div className="flex flex-wrap items-center gap-3 mt-0.5">
+                    <span className="text-[9px] font-mono text-[#F26D00] dark:text-[#FF851B] tracking-widest uppercase font-bold">
+                      {pub.publisher} • {pub.date}
+                    </span>
+                    {pub.url && (
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[9px] font-sans font-bold uppercase tracking-wider text-[#062457] dark:text-white underline hover:text-[#F26D00]"
+                      >
+                        Read Journal Article
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

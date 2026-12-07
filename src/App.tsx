@@ -160,7 +160,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#04122b] text-[#2D3748] dark:text-slate-100 transition-colors duration-300 relative flex flex-col justify-between">
+    <div className="min-h-screen bg-white dark:bg-[#04122b] text-[#062457] dark:text-slate-100 transition-colors duration-300 relative flex flex-col justify-between">
       {/* Frosted Glass Navigation Bar with About Us Dropdown (Biography, Governance & Policy, Credentials, Gallery) */}
       <Navigation
         onNextJsDocOpen={() => setIsExportDocsOpen(true)}
@@ -184,7 +184,7 @@ export default function App() {
               anchors={[
                 { id: "overview", label: "About Me" },
                 { id: "foundations", label: "Vision, Mission & Core Values" },
-                { id: "timeline", label: "Career Journey & Systemic Impact" },
+                { id: "timeline", label: "Career Progression & Systemic Impact" },
                 { id: "dossiers", label: "Core Leadership & Governance" },
                 { id: "executive-newsletter", label: "The Executive Brief" },
               ]}
@@ -195,13 +195,10 @@ export default function App() {
 
               <section id="dossiers" className="scroll-mt-32 pt-4">
                 <div className="mb-8">
-                  <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-                    EXPLORE MY WORK
-                  </p>
                   <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
                     Core Leadership &amp; Corporate Governance Pillars
                   </h2>
-                  <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 mt-2 leading-relaxed">
                     Select any area below to explore my full executive biography, governance and regulatory policy mandate, academic credentials, or official engagement gallery.
                   </p>
                 </div>
@@ -221,7 +218,7 @@ export default function App() {
                         <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white group-hover:text-[#F26D00] dark:group-hover:text-[#FF851B] transition-colors mb-2">
                           {card.title}
                         </h3>
-                        <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+                        <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
                           {card.desc}
                         </p>
                       </div>
@@ -305,6 +302,7 @@ export default function App() {
               onOpenCv={() => setIsCvOpen(true)}
               anchors={[
                 { id: "credentials", label: "Academic Degrees & Certifications" },
+                { id: "published-research", label: "Peer-Reviewed Research" },
                 { id: "cv-dossier", label: "Executive Profile & CV PDF" },
               ]}
             >
@@ -313,13 +311,10 @@ export default function App() {
               <section id="cv-dossier" className="scroll-mt-32 pt-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="space-y-2">
-                    <span className="text-xs font-sans text-[#F26D00] uppercase font-bold tracking-widest block">
-                      VERIFIED EXECUTIVE PROFILE
-                    </span>
                     <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white">
                       Curriculum Vitae &amp; LinkedIn Profile (PDF)
                     </h3>
-                    <p className="text-sm text-[#2D3748] dark:text-slate-300 max-w-lg leading-relaxed font-sans">
+                    <p className="text-sm md:text-base text-[#062457]/90 dark:text-slate-300 max-w-lg leading-relaxed font-sans">
                       Preview my interactive Curriculum Vitae or download my verified executive LinkedIn profile PDF detailing executive leadership at PSRA and Hazina Sacco.
                     </p>
                   </div>
@@ -327,14 +322,14 @@ export default function App() {
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                     <button
                       onClick={() => setIsCvOpen(true)}
-                      className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-xs font-sans font-bold uppercase tracking-wider px-5 py-3 transition-colors cursor-pointer whitespace-nowrap"
+                      className="bg-[#062457] hover:bg-[#F26D00] dark:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-bold uppercase tracking-wider px-4 py-2 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Preview CV
                     </button>
                     <a
                       href="/assets/aistudio/Profile_a72a8082.pdf"
                       download="Philip_Leakey_Okello_Profile.pdf"
-                      className="bg-[#062457]/5 dark:bg-white/10 hover:bg-[#F26D00] hover:text-white text-[#062457] dark:text-white text-xs font-sans font-bold uppercase tracking-wider px-5 py-3 transition-colors text-center whitespace-nowrap"
+                      className="bg-[#062457]/5 dark:bg-white/10 hover:bg-[#F26D00] hover:text-white text-[#062457] dark:text-white text-[11px] font-sans font-bold uppercase tracking-wider px-4 py-2 transition-colors text-center whitespace-nowrap"
                     >
                       Profile PDF
                     </a>

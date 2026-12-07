@@ -48,7 +48,7 @@ export function PageBanner({
             {title}
           </h1>
 
-          <p className="text-base md:text-lg font-sans font-light text-slate-100 leading-relaxed">
+          <p className="text-sm md:text-base font-sans font-light text-slate-100 leading-relaxed">
             {subtitle}
           </p>
 

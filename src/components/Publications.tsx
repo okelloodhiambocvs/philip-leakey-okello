@@ -21,7 +21,7 @@ export default function Publications() {
     }, 4000);
   };
 
-  const allTags = ["All", "Regulation", "Finance", "National Security", "State Corporations"];
+  const allTags = ["All", "Journal Article", "Regulation", "Finance", "National Security", "State Corporations"];
 
   const filteredPubs =
     selectedTag === "All"
@@ -43,13 +43,10 @@ export default function Publications() {
   return (
     <section id="publications" className="scroll-mt-32 pt-4">
       <div className="mb-8">
-        <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-          THOUGHT LEADERSHIP &amp; POLICY WRITING
-        </p>
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
           Intellectual Footprint
         </h2>
-        <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+        <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
           Formulating academic guidelines and industry briefings designed to strengthen institutional administration.
         </p>
       </div>
@@ -61,7 +58,7 @@ export default function Publications() {
             <button
               key={tag}
               onClick={() => setSelectedTag(tag)}
-              className={`px-3.5 py-2 text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 text-[11px] font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 selectedTag === tag
                   ? "bg-[#062457] dark:bg-[#F26D00] text-white"
                   : "text-[#062457] dark:text-white bg-[#062457]/5 dark:bg-white/5 hover:text-[#F26D00]"
@@ -92,12 +89,12 @@ export default function Publications() {
             <h3 className="font-serif text-lg font-bold text-[#062457] dark:text-white mb-2">
               Co-Authoring &amp; Advisory Inquiry
             </h3>
-            <p className="text-xs font-sans text-[#2D3748] dark:text-slate-300 mb-5 leading-relaxed max-w-2xl">
+            <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 mb-5 leading-relaxed max-w-2xl">
               Looking for research perspective on a regulatory policy framework or public finance review? Propose a topic below.
             </p>
 
             {suggestionSubmitted ? (
-              <div className="py-3 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
+              <div className="py-3 text-[#F26D00] dark:text-[#FF851B] text-sm font-semibold">
                 Topic submitted successfully. Your advisory research proposal has been noted.
               </div>
             ) : (
@@ -108,11 +105,11 @@ export default function Publications() {
                   value={suggestedTopic}
                   onChange={(e) => setSuggestedTopic(e.target.value)}
                   placeholder="e.g., Implementing IPSAS Controls in Regulatory Authorities"
-                  className="flex-1 px-4 py-2.5 bg-white dark:bg-[#04122b] text-[#062457] dark:text-white text-xs border border-[#062457]/20 dark:border-white/20 focus:outline-none focus:border-[#F26D00]"
+                  className="flex-1 px-4 py-2 bg-white dark:bg-[#04122b] text-[#062457] dark:text-white text-sm border border-[#062457]/20 dark:border-white/20 focus:outline-none focus:border-[#F26D00]"
                 />
                 <button
                   type="submit"
-                  className="bg-[#062457] dark:bg-[#F26D00] hover:bg-[#F26D00] text-white text-xs font-sans font-semibold tracking-wider uppercase px-5 py-2.5 transition-colors cursor-pointer"
+                  className="bg-[#062457] dark:bg-[#F26D00] hover:bg-[#F26D00] text-white text-[11px] font-sans font-semibold tracking-wider uppercase px-4 py-2 transition-colors cursor-pointer"
                 >
                   Submit Topic
                 </button>
@@ -130,24 +127,30 @@ export default function Publications() {
             className="flex flex-col justify-between space-y-5"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3 text-xs font-sans text-[#64748B] dark:text-slate-400">
+              <div className="flex items-center justify-between gap-2 mb-3 text-xs font-sans text-[#062457]/70 dark:text-slate-300">
                 <span className="font-semibold text-[#F26D00] uppercase tracking-wider">
                   {pub.type}
                 </span>
                 <span className="tabular-nums">{pub.date}</span>
               </div>
 
-              <h3 className="font-serif text-xl font-bold text-[#062457] dark:text-white mb-3 leading-snug">
+              <h3 className="font-serif text-xl font-bold text-[#062457] dark:text-white mb-2 leading-snug">
                 {pub.title}
               </h3>
 
-              <p className="text-xs font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+              {pub.authors && (
+                <p className="text-xs font-sans font-semibold text-[#062457]/75 dark:text-slate-200 mb-2">
+                  Co-authored: {pub.authors}
+                </p>
+              )}
+
+              <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
                 {pub.summary}
               </p>
             </div>
 
             <div className="space-y-3">
-              <p className="text-xs font-sans text-[#64748B] dark:text-slate-400">
+              <p className="text-xs font-sans text-[#062457]/70 dark:text-slate-300">
                 {pub.tags.join(", ")}
               </p>
 
@@ -156,12 +159,23 @@ export default function Publications() {
                   {pub.publisher}
                 </span>
 
-                <button
-                  onClick={() => triggerToast(`Request logged. Full brief of "${pub.title}" requested from Philip Leakey Okello's research archive.`)}
-                  className="text-xs font-sans font-semibold text-[#F26D00] hover:text-[#062457] dark:hover:text-white cursor-pointer shrink-0 uppercase tracking-wider transition-colors"
-                >
-                  Request Brief
-                </button>
+                {pub.url ? (
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-sans font-semibold text-[#F26D00] hover:text-[#062457] dark:hover:text-white shrink-0 uppercase tracking-wider transition-colors"
+                  >
+                    Read Article
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => triggerToast(`Request logged. Full brief of "${pub.title}" requested from Philip Leakey Okello's research archive.`)}
+                    className="text-xs font-sans font-semibold text-[#F26D00] hover:text-[#062457] dark:hover:text-white cursor-pointer shrink-0 uppercase tracking-wider transition-colors"
+                  >
+                    Request Brief
+                  </button>
+                )}
               </div>
             </div>
           </article>

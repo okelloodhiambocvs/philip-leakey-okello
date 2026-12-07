@@ -10,20 +10,17 @@ export default function Governance() {
     <div className="space-y-14">
       <section id="governance" className="scroll-mt-32">
         <div className="mb-8">
-          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-            GOVERNANCE &amp; POLICY LEADERSHIP
-          </p>
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
             Board Stewardship &amp; Fiduciary Standards
           </h2>
         </div>
 
-        {/* Unified Full-Column Editorial Narrative (Engagement Photo Moved to Gallery) */}
+        {/* Unified Full-Column Editorial Narrative */}
         <div className="space-y-5 mb-12">
-          <p className="text-base md:text-lg font-serif text-[#062457] dark:text-slate-100 leading-relaxed">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-200 leading-relaxed">
             Effective governance bridges statutory law, prudent fiscal stewardship, and transparent institutional execution. As Director General / Chief Executive Officer and Secretary to the Board of Management at the Private Security Regulatory Authority (PSRA), and previously as Non-Executive Director and Chair of the Audit &amp; Risk Committee at Hazina Sacco Society Limited, I structure oversight frameworks that endure independent scrutiny.
           </p>
-          <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
             Across more than a decade of boardroom and executive service, I have steered public and cooperative institutions, aligned operational departments with the Public Financial Management (PFM) Act and IPSAS standards, and built consensus across government ministries, law enforcement, and regulated private operators.
           </p>
         </div>
@@ -35,7 +32,7 @@ export default function Governance() {
               <h3 className="font-serif text-2xl font-bold tracking-tight text-[#062457] dark:text-white">
                 {comp.title}
               </h3>
-              <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+              <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
                 {comp.description}
               </p>
             </article>

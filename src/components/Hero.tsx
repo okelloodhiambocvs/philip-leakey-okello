@@ -47,24 +47,24 @@ export default function Hero({ onOpenCv, onNavigate }: HeroProps) {
           </p>
 
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => (onNavigate ? onNavigate("biography") : (window.location.hash = "biography"))}
-              className="bg-[#F26D00] hover:bg-[#D45B00] text-white text-xs font-sans tracking-wider font-bold uppercase px-6 py-3 transition-colors cursor-pointer"
+              className="bg-[#F26D00] hover:bg-[#D45B00] text-white text-[11px] font-sans tracking-wider font-bold uppercase px-4 py-2 transition-colors cursor-pointer"
             >
               {t("viewDossier")}
             </button>
 
             <button
               onClick={onOpenCv}
-              className="bg-white/15 hover:bg-white/25 text-white text-xs font-sans tracking-wider font-semibold uppercase px-6 py-3 transition-colors cursor-pointer"
+              className="bg-white/15 hover:bg-white/25 text-white text-[11px] font-sans tracking-wider font-semibold uppercase px-4 py-2 transition-colors cursor-pointer"
             >
               {t("viewCv")}
             </button>
 
             <button
               onClick={() => (onNavigate ? onNavigate("contact") : (window.location.hash = "contact"))}
-              className="text-xs font-sans text-slate-100 hover:text-[#FF851B] uppercase tracking-wider transition-colors py-2 px-2 cursor-pointer"
+              className="text-[11px] font-sans text-slate-100 hover:text-[#FF851B] uppercase tracking-wider transition-colors py-2 px-2 cursor-pointer"
             >
               Connect Directly
             </button>

@@ -56,13 +56,6 @@ export default function Philosophy() {
   return (
     <section id="philosophy" className="scroll-mt-32">
       <div className="mb-8">
-        <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-          {language === "sw"
-            ? "FALSAFA YA UONGOZI"
-            : language === "fr"
-            ? "PHILOSOPHIE DE GOUVERNANCE"
-            : "LEADERSHIP PHILOSOPHY"}
-        </p>
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
           Leadership Philosophy
         </h2>
@@ -94,7 +87,7 @@ export default function Philosophy() {
           <span className="block font-sans text-xs font-bold tracking-widest text-[#F26D00] uppercase">
             Philip Leakey Okello, ACCA, IIAK
           </span>
-          <span className="block text-xs font-sans text-[#64748B] dark:text-slate-400 mt-1">
+          <span className="block text-xs font-sans text-[#062457]/70 dark:text-slate-300 mt-1">
             Director General / CEO, PSRA, Nairobi County, Kenya
           </span>
         </footer>
@@ -107,7 +100,7 @@ export default function Philosophy() {
             <h3 className="font-serif text-xl font-bold mb-2 text-[#062457] dark:text-white">
               {pil.title}
             </h3>
-            <p className="text-xs font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
               {pil.desc}
             </p>
           </div>

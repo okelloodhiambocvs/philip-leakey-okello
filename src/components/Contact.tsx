@@ -40,13 +40,10 @@ export default function Contact() {
         {/* Left Column: Direct Channels (Contact icons retained per user instruction) */}
         <div className="lg:col-span-5 space-y-8">
           <div>
-            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-              DIRECT CHANNELS
-            </p>
             <h2 className="font-serif text-3xl font-bold text-[#062457] dark:text-white tracking-tight mb-2">
               Connect Directly
             </h2>
-            <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
               Initiate dialogues on regulatory structure, parastatal evaluations, governance board assignments, or press comments.
             </p>
           </div>
@@ -60,7 +57,7 @@ export default function Contact() {
                 <Phone className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-[10px] font-sans text-[#64748B] dark:text-[#FF851B] uppercase tracking-widest font-bold">
+                <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
                   Official Hotline (Kenya)
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 tabular-nums group-hover:text-[#F26D00] transition-colors">
@@ -75,20 +72,20 @@ export default function Contact() {
             <a
               href={prefilledWhatsappUrl}
               target="_blank"
-              rel="noreferrer referrer"
+              rel="noopener noreferrer"
               className="group flex items-start gap-4 py-2 hover:pl-1 transition-all"
             >
-              <div className="pt-1 text-emerald-700 dark:text-emerald-400 shrink-0">
+              <div className="pt-1 text-[#F26D00] dark:text-[#FF851B] shrink-0">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-[10px] font-sans text-[#64748B] dark:text-[#FF851B] uppercase tracking-widest font-bold">
+                <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
                   WhatsApp Channel
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 group-hover:text-[#F26D00] transition-colors">
                   Start Mobile Chat
                 </span>
-                <span className="block text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
+                <span className="block text-xs text-[#F26D00] dark:text-[#FF851B] mt-0.5">
                   Opens direct message thread
                 </span>
               </div>
@@ -102,13 +99,13 @@ export default function Contact() {
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-[10px] font-sans text-[#64748B] dark:text-[#FF851B] uppercase tracking-widest font-bold">
+                <span className="block text-[10px] font-sans text-[#062457]/70 dark:text-[#FF851B] uppercase tracking-widest font-bold">
                   Advisory Inbox
                 </span>
                 <span className="block font-serif text-xl font-bold text-[#062457] dark:text-white mt-0.5 group-hover:text-[#F26D00] transition-colors">
                   info@leakeyokello.com
                 </span>
-                <span className="block text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                <span className="block text-xs text-[#062457]/70 dark:text-slate-300 mt-0.5">
                   Typical reply within 24 hours
                 </span>
               </div>
@@ -116,7 +113,7 @@ export default function Contact() {
           </div>
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-            <span className="text-xs font-sans text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-sans text-[#062457]/70 dark:text-slate-300">
               Connect With Me
             </span>
             <div className="flex items-center gap-5">
@@ -147,7 +144,7 @@ export default function Contact() {
           <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white tracking-tight mb-2">
             Executive Registry Contact
           </h3>
-          <p className="text-xs font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed mb-6">
+          <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed mb-6">
             Complete the inquiry form below to request an advisory appointment, parastatal strategic plan review, or panel participation.
           </p>
 
@@ -234,7 +231,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2.5 bg-[#062457] dark:bg-[#F26D00] hover:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-xs font-sans font-bold tracking-wider uppercase py-3.5 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-[#062457] dark:bg-[#F26D00] hover:bg-[#F26D00] dark:hover:bg-[#D45B00] text-white text-[11px] font-sans font-bold tracking-wider uppercase py-2.5 transition-colors cursor-pointer"
               >
                 <span>Submit Inquiry</span>
                 <Send className="w-3.5 h-3.5" />
