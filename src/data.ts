@@ -401,6 +401,30 @@ export const professionalGallery: GalleryItem[] = [
     category: "Official",
     imageUrl: "/assets/aistudio/image_7e58913e.png",
   },
+  {
+    id: "gal-9",
+    title: "Executive Chambers Working Session Portrait",
+    event: "Private Security Regulatory Authority Headquarters",
+    year: "2025",
+    category: "Boardroom",
+    imageUrl: "/assets/aistudio/image_47168d8a.png",
+  },
+  {
+    id: "gal-10",
+    title: "Regional Community Outreach & Joint Leadership Forum",
+    event: "Public Participation & Stakeholder Baraza",
+    year: "2025",
+    category: "Speaking",
+    imageUrl: "/assets/aistudio/image_8bd35e29.png",
+  },
+  {
+    id: "gal-11",
+    title: "Official Facility Inspection with Principal Secretary",
+    event: "Ministry of Interior & PSRA Oversight Visit",
+    year: "2025",
+    category: "Official",
+    imageUrl: "/assets/aistudio/image_fe8bfee5.png",
+  },
 ];
 
 export interface SearchIndexItem {
@@ -440,17 +464,17 @@ export const siteSearchIndex: SearchIndexItem[] = [
   {
     id: "search-timeline",
     title: "Executive Career Timeline & Milestones",
-    category: "Timeline",
+    category: "About Us · Biography",
     snippet: "Chronological mandates across PSRA (2019 to Present) and Hazina Sacco Non-Executive Director (2016 to 2023).",
-    page: "timeline",
+    page: "biography",
     anchor: "timeline",
   },
   {
     id: "search-gallery",
-    title: "Public Engagements & Press Gallery",
-    category: "Timeline · Photos",
+    title: "Public Engagements & Official Gallery",
+    category: "About Us · Gallery",
     snippet: "Official photographs from Harambee House briefings, Ministry of Interior bilateral meetings, county forums, and board deliberations.",
-    page: "timeline",
+    page: "gallery",
     anchor: "media-gallery",
   },
   {

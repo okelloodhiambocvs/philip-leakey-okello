@@ -43,17 +43,21 @@ export default function Navigation({
       id: "credentials",
       label: language === "sw" ? "Vyeti & Elimu" : language === "fr" ? "Titres & Diplômes" : "Credentials",
     },
+    {
+      id: "gallery",
+      label: language === "sw" ? "Picha & Matukio" : language === "fr" ? "Galerie" : "Gallery",
+    },
   ];
 
-  const isAboutChildActive = ["biography", "governance", "policy", "leadership", "credentials"].includes(activePage);
+  const isAboutChildActive = ["biography", "governance", "policy", "leadership", "credentials", "gallery"].includes(activePage);
 
   const searchableItems = useMemo<SearchIndexItem[]>(() => {
     const timelineItems: SearchIndexItem[] = careerTimeline.map((role) => ({
       id: role.id,
       title: `${role.role} · ${role.organization}`,
-      category: `Timeline · ${role.period}`,
+      category: `Biography · ${role.period}`,
       snippet: role.description,
-      page: "timeline",
+      page: "biography",
       anchor: "systemic-impact",
     }));
 
@@ -215,17 +219,6 @@ export default function Navigation({
                   )}
                 </AnimatePresence>
               </div>
-
-              <button
-                onClick={() => handleSelectPage("timeline")}
-                className={`text-sm font-sans whitespace-nowrap shrink-0 py-5 transition-colors cursor-pointer ${
-                  activePage === "timeline"
-                    ? "text-[#F26D00] dark:text-[#FF851B] font-bold"
-                    : "text-[#062457] dark:text-slate-200 font-semibold hover:text-[#F26D00]"
-                }`}
-              >
-                {language === "sw" ? "Ratiba" : language === "fr" ? "Chronologie" : "Timeline"}
-              </button>
 
               <button
                 onClick={() => handleSelectPage("contact")}
@@ -418,17 +411,6 @@ export default function Navigation({
                   })}
                 </div>
               </div>
-
-              <button
-                onClick={() => handleSelectPage("timeline")}
-                className={`font-serif text-2xl font-semibold text-left transition-colors py-2 cursor-pointer ${
-                  activePage === "timeline"
-                    ? "text-[#F26D00] font-bold"
-                    : "text-[#062457] dark:text-white hover:text-[#F26D00]"
-                }`}
-              >
-                Timeline
-              </button>
 
               <button
                 onClick={() => handleSelectPage("contact")}

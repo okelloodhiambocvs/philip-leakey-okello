@@ -28,9 +28,9 @@ import LegalPage from "./components/LegalPages";
 type PageId =
   | "home"
   | "biography"
-  | "timeline"
   | "governance"
   | "credentials"
+  | "gallery"
   | "contact"
   | "privacy-policy"
   | "terms";
@@ -42,8 +42,7 @@ export default function App() {
   const getPageFromHash = (): PageId => {
     if (typeof window === "undefined") return "home";
     const hash = window.location.hash.replace("#", "").toLowerCase();
-    if (hash === "biography" || hash === "about") return "biography";
-    if (hash === "timeline") return "timeline";
+    if (hash === "biography" || hash === "about" || hash === "timeline") return "biography";
     if (
       hash === "governance" ||
       hash === "board" ||
@@ -57,6 +56,7 @@ export default function App() {
       return "governance";
     }
     if (hash === "credentials" || hash === "credential" || hash === "education") return "credentials";
+    if (hash === "gallery" || hash === "media" || hash === "photos") return "gallery";
     if (hash === "contact" || hash === "outreach") return "contact";
     if (hash === "privacy-policy" || hash === "privacy") return "privacy-policy";
     if (hash === "terms" || hash === "terms-and-conditions") return "terms";
@@ -82,10 +82,10 @@ export default function App() {
   const handleNavigate = (page: string, anchor?: string) => {
     const targetPage = (
       page === "home" ? "home" :
-      page === "biography" ? "biography" :
-      page === "timeline" ? "timeline" :
+      page === "biography" || page === "timeline" ? "biography" :
       page === "governance" || page === "policy" || page === "leadership" ? "governance" :
       page === "credentials" ? "credentials" :
+      page === "gallery" ? "gallery" :
       page === "contact" ? "contact" :
       page === "privacy-policy" ? "privacy-policy" :
       page === "terms" ? "terms" : "home"
@@ -134,7 +134,6 @@ export default function App() {
       kicker: "Executive Biography",
       title: "Full Career Journey & Public Service",
       desc: "Detailed biography spanning Hazina Sacco board stewardship and progressive executive leadership up to Director General / CEO of PSRA.",
-      image: "/assets/aistudio/image_6a7591a6.png",
       cta: "Read Full Biography",
     },
     {
@@ -142,7 +141,6 @@ export default function App() {
       kicker: "Governance & Policy",
       title: "Board Stewardship & Regulatory Reform",
       desc: "Oversight under Private Security Regulations 2024, Audit Committee stewardship, public participation frameworks, and policy publications.",
-      image: "/assets/aistudio/image_713c9b56.png",
       cta: "Explore Governance & Policy",
     },
     {
@@ -150,22 +148,20 @@ export default function App() {
       kicker: "Qualifications",
       title: "Academic Degrees, ACCA, IIAK & CV",
       desc: "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, ISO 9001 QMS, IPSAS/PFM specialist, and downloadable Profile PDF.",
-      image: "/assets/aistudio/image_a0458a50.png",
       cta: "View Credentials",
     },
     {
-      id: "contact",
-      kicker: "Official Correspondence",
-      title: "Connect & Advisory Inquiries",
-      desc: "Reach out directly regarding board appointments, regulatory consultations, keynote forums, or inter-agency collaborations.",
-      image: "/assets/aistudio/image_fe8bfee5.png",
-      cta: "Contact Directly",
+      id: "gallery",
+      kicker: "Engagements & Photography",
+      title: "Executive Gallery & Public Forums",
+      desc: "Browse official photography from Harambee House briefings, Ministry of Interior consultations, board sessions, and community outreach.",
+      cta: "View Gallery",
     },
   ];
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#04122b] text-[#2D3748] dark:text-slate-100 transition-colors duration-300 relative flex flex-col justify-between">
-      {/* Obama-Inspired Frosted Glass Navigation Bar with About Us Dropdown, Timeline, Contact, and Site Search */}
+      {/* Frosted Glass Navigation Bar with About Us Dropdown (Biography, Governance & Policy, Credentials, Gallery) */}
       <Navigation
         onNextJsDocOpen={() => setIsExportDocsOpen(true)}
         onOpenCv={() => setIsCvOpen(true)}
@@ -206,11 +202,12 @@ export default function App() {
                     Core Leadership &amp; Corporate Governance Pillars
                   </h2>
                   <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 mt-2 leading-relaxed">
-                    Select any area below to explore my full executive biography, governance and regulatory policy mandate, academic credentials, or direct contact channels.
+                    Select any area below to explore my full executive biography, governance and regulatory policy mandate, academic credentials, or official engagement gallery.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                {/* Clean Typographic Pillars (Engagement Images Moved to Gallery) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
                   {dossierCards.map((card) => (
                     <button
                       key={card.id}
@@ -218,25 +215,15 @@ export default function App() {
                       className="text-left group flex flex-col justify-between cursor-pointer"
                     >
                       <div>
-                        <div className="aspect-[16/9] bg-[#041B42] overflow-hidden mb-5">
-                          <img
-                            src={card.image}
-                            alt={card.title}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover object-top img-sharp group-hover:scale-[1.03] transition-transform duration-500"
-                          />
-                        </div>
-                        <div>
-                          <span className="block text-xs font-sans text-[#F26D00] font-bold uppercase tracking-wider mb-1.5">
-                            {card.kicker}
-                          </span>
-                          <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white group-hover:text-[#F26D00] dark:group-hover:text-[#FF851B] transition-colors mb-2">
-                            {card.title}
-                          </h3>
-                          <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
-                            {card.desc}
-                          </p>
-                        </div>
+                        <span className="block text-xs font-sans text-[#F26D00] font-bold uppercase tracking-wider mb-1.5">
+                          {card.kicker}
+                        </span>
+                        <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white group-hover:text-[#F26D00] dark:group-hover:text-[#FF851B] transition-colors mb-2">
+                          {card.title}
+                        </h3>
+                        <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+                          {card.desc}
+                        </p>
                       </div>
                       <div className="mt-4 text-xs font-sans font-semibold uppercase tracking-wider text-[#062457] dark:text-[#FF851B] group-hover:text-[#F26D00] transition-colors">
                         <span>{card.cta}</span>
@@ -251,12 +238,12 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 2: BIOGRAPHY ================= */}
+        {/* ================= PAGE 2: BIOGRAPHY (Engagement Photos Moved to Gallery) ================= */}
         {activePage === "biography" && (
           <div key="biography-page">
             <PageBanner
               title="Biography of Philip Leakey Okello"
-              subtitle="Over a decade across public financial administration, cooperative board stewardship, and national security regulation from Nairobi to Director General / CEO of PSRA."
+              subtitle="Over a decade across cooperative board stewardship, financial governance, and national security regulation from Nairobi to Director General / CEO of PSRA."
               bgImage="/assets/aistudio/image_6a7591a6.png"
               onNavigateHome={() => handleNavigate("home")}
             />
@@ -267,42 +254,15 @@ export default function App() {
               anchors={[
                 { id: "overview", label: "Full Executive Biography" },
                 { id: "timeline", label: "Career Roles & Milestones" },
-                { id: "media-gallery", label: "Public Engagements & Press Gallery" },
               ]}
             >
               <About mode="full-bio" />
               <Timeline mode="full" showJourneySummary={false} />
-              <MediaGallery />
             </SidebarPageShell>
           </div>
         )}
 
-        {/* ================= PAGE 3: TIMELINE ================= */}
-        {activePage === "timeline" && (
-          <div key="timeline-page">
-            <PageBanner
-              title="Executive Career Timeline"
-              subtitle="A chronological record of cooperative board governance and national regulatory leadership up to the present."
-              bgImage="/assets/aistudio/image_40d0235d.png"
-              onNavigateHome={() => handleNavigate("home")}
-            />
-            <SidebarPageShell
-              activePage="timeline"
-              onNavigate={handleNavigate}
-              onOpenCv={() => setIsCvOpen(true)}
-              anchors={[
-                { id: "timeline", label: "Career Journey & Milestones" },
-                { id: "systemic-impact", label: "Executive Roles Explorer" },
-                { id: "media-gallery", label: "Public Engagements & Press Gallery" },
-              ]}
-            >
-              <Timeline mode="full" showJourneySummary={true} />
-              <MediaGallery />
-            </SidebarPageShell>
-          </div>
-        )}
-
-        {/* ================= PAGE 4: GOVERNANCE & POLICY ================= */}
+        {/* ================= PAGE 3: GOVERNANCE & POLICY (Engagement Photo Moved to Gallery) ================= */}
         {activePage === "governance" && (
           <div key="governance-page">
             <PageBanner
@@ -322,7 +282,7 @@ export default function App() {
                 { id: "publications", label: "Policy Publications" },
               ]}
             >
-              <Governance showPhotoLead={true} />
+              <Governance />
               <PolicyImpact />
               <Philosophy />
               <Publications />
@@ -330,7 +290,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= PAGE 5: CREDENTIALS ================= */}
+        {/* ================= PAGE 4: CREDENTIALS (Engagement Photo Moved to Gallery) ================= */}
         {activePage === "credentials" && (
           <div key="credentials-page">
             <PageBanner
@@ -381,6 +341,29 @@ export default function App() {
                   </div>
                 </div>
               </section>
+            </SidebarPageShell>
+          </div>
+        )}
+
+        {/* ================= PAGE 5: GALLERY (Dedicated Home for All Engagement Images) ================= */}
+        {activePage === "gallery" && (
+          <div key="gallery-page">
+            <PageBanner
+              title="Executive Gallery & Public Engagements"
+              subtitle="Official photography from Harambee House briefings, Ministry of Interior consultations, executive board sessions, and stakeholder outreach forums across Kenya."
+              bgImage="/assets/aistudio/image_40d0235d.png"
+              onNavigateHome={() => handleNavigate("home")}
+            />
+            <SidebarPageShell
+              activePage="gallery"
+              onNavigate={handleNavigate}
+              onOpenCv={() => setIsCvOpen(true)}
+              anchors={[
+                { id: "media-gallery", label: "Official Photography" },
+                { id: "engagements-log", label: "Media & Speaking Forums" },
+              ]}
+            >
+              <MediaGallery />
             </SidebarPageShell>
           </div>
         )}
@@ -458,11 +441,10 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Obama-Inspired Footer: Logo + Privacy Policy / Terms & Conditions + Icon-Only Connect With Us */}
+      {/* Clean Obama-Inspired Footer */}
       <footer className="bg-[#041B42] text-white pt-14 pb-12 print:hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 pb-8">
-            {/* Left: Official Transparent Brand Banner + Legal Full-Page Links Only */}
             <div className="space-y-6">
               <button
                 onClick={() => handleNavigate("home")}
@@ -497,7 +479,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right: Connect With Us (Icons Only for LinkedIn & Facebook) */}
             <div className="space-y-4 lg:text-right shrink-0">
               <h2 className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#FF851B]">
                 Connect With Us
@@ -557,7 +538,7 @@ export default function App() {
         {isExportDocsOpen && <ExportDocs onClose={() => setIsExportDocsOpen(false)} />}
       </AnimatePresence>
 
-      {/* Minimal Transparent Floating Controls: Small Icon-Only Theme Toggle + Back-to-Top (No Background Blocking) */}
+      {/* Minimal Transparent Floating Controls */}
       <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 print:hidden">
         <button
           onClick={() => setIsDarkMode(!isDarkMode)}

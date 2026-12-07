@@ -9,7 +9,7 @@ import { professionalGallery, mediaSpeakingEvents } from "../data";
 export default function MediaGallery() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const categories = ["All", "Speaking", "Boardroom", "Official"];
+  const categories = ["All", "Official", "Boardroom", "Speaking"];
 
   const filteredGallery =
     activeCategory === "All"
@@ -17,58 +17,17 @@ export default function MediaGallery() {
       : professionalGallery.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="media-gallery" className="scroll-mt-32 pt-4 space-y-12">
-      {/* Speaking Engagements Log (No Lines, No Icons, No Dots) */}
-      <div>
-        <div className="mb-8">
-          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
-            PUBLIC ENGAGEMENTS &amp; FORUMS
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
-            Media &amp; Speaking
-          </h2>
-          <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
-            Keynote sessions, multi-county public participation forums, and inter-governmental regulatory briefings across Kenya.
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {mediaSpeakingEvents.map((evt) => (
-            <div
-              key={evt.id}
-              className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="flex-1">
-                <p className="text-xs font-sans text-[#64748B] dark:text-slate-400 mb-1">
-                  <span className="font-semibold text-[#F26D00] uppercase tracking-wider mr-2">Forum</span>
-                  <span className="tabular-nums">{evt.date}</span>
-                </p>
-                <h3 className="font-serif text-xl font-bold text-[#062457] dark:text-white mb-1">
-                  {evt.title}
-                </h3>
-                <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300">
-                  {evt.event}
-                </p>
-              </div>
-
-              <span className="text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold shrink-0">
-                {evt.location}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Verified Press Gallery */}
+    <section id="media-gallery" className="scroll-mt-32 space-y-14">
+      {/* Executive Photo Gallery */}
       <div>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-1">
-              VERIFIED PRESS GALLERY
+            <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
+              OFFICIAL PHOTOGRAPHY &amp; ENGAGEMENTS
             </p>
-            <h3 className="font-serif text-2xl font-bold text-[#062457] dark:text-white tracking-tight">
-              Official Delegations &amp; Public Forums
-            </h3>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight">
+              Executive Gallery
+            </h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -104,11 +63,52 @@ export default function MediaGallery() {
                   <span className="text-[#F26D00] font-semibold mr-2">{item.event}</span>
                   <span className="tabular-nums">{item.year}</span>
                 </p>
-                <h4 className="font-serif text-lg font-bold text-[#062457] dark:text-white leading-snug">
+                <h3 className="font-serif text-lg font-bold text-[#062457] dark:text-white leading-snug">
                   {item.title}
-                </h4>
+                </h3>
               </figcaption>
             </figure>
+          ))}
+        </div>
+      </div>
+
+      {/* Speaking & Public Engagements Log */}
+      <div id="engagements-log" className="scroll-mt-32">
+        <div className="mb-8">
+          <p className="text-xs font-sans tracking-[0.2em] text-[#F26D00] font-bold uppercase mb-2">
+            PUBLIC ENGAGEMENTS &amp; FORUMS
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight mb-3">
+            Media &amp; Speaking
+          </h2>
+          <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            Keynote sessions, multi-county public participation forums, and inter-governmental regulatory briefings across Kenya.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {mediaSpeakingEvents.map((evt) => (
+            <div
+              key={evt.id}
+              className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <div className="flex-1">
+                <p className="text-xs font-sans text-[#64748B] dark:text-slate-400 mb-1">
+                  <span className="font-semibold text-[#F26D00] uppercase tracking-wider mr-2">Forum</span>
+                  <span className="tabular-nums">{evt.date}</span>
+                </p>
+                <h3 className="font-serif text-xl font-bold text-[#062457] dark:text-white mb-1">
+                  {evt.title}
+                </h3>
+                <p className="text-sm font-sans text-[#2D3748] dark:text-slate-300">
+                  {evt.event}
+                </p>
+              </div>
+
+              <span className="text-xs font-sans text-[#062457] dark:text-slate-200 font-semibold shrink-0">
+                {evt.location}
+              </span>
+            </div>
           ))}
         </div>
       </div>

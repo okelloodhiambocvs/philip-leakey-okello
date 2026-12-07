@@ -5,11 +5,7 @@
 
 import { boardCompetencies } from "../data";
 
-interface GovernanceProps {
-  showPhotoLead?: boolean;
-}
-
-export default function Governance({ showPhotoLead = true }: GovernanceProps) {
+export default function Governance() {
   return (
     <div className="space-y-14">
       <section id="governance" className="scroll-mt-32">
@@ -22,35 +18,17 @@ export default function Governance({ showPhotoLead = true }: GovernanceProps) {
           </h2>
         </div>
 
-        {/* Editorial Bio + Photo Lead Layout */}
-        {showPhotoLead && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start mb-12">
-            <div className="md:col-span-7 space-y-5">
-              <p className="text-base md:text-lg font-serif text-[#062457] dark:text-slate-100 leading-relaxed">
-                Effective governance bridges statutory law, prudent fiscal stewardship, and transparent institutional execution. As Director General / Chief Executive Officer and Secretary to the Board of Management at the Private Security Regulatory Authority (PSRA), and previously as Non-Executive Director and Chair of the Audit &amp; Risk Committee at Hazina Sacco Society Limited, I structure oversight frameworks that endure independent scrutiny.
-              </p>
-              <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
-                Across more than a decade of boardroom and executive service, I have steered public and cooperative institutions, aligned operational departments with the Public Financial Management (PFM) Act and IPSAS standards, and built consensus across government ministries, law enforcement, and regulated private operators.
-              </p>
-            </div>
+        {/* Unified Full-Column Editorial Narrative (Engagement Photo Moved to Gallery) */}
+        <div className="space-y-5 mb-12">
+          <p className="text-base md:text-lg font-serif text-[#062457] dark:text-slate-100 leading-relaxed">
+            Effective governance bridges statutory law, prudent fiscal stewardship, and transparent institutional execution. As Director General / Chief Executive Officer and Secretary to the Board of Management at the Private Security Regulatory Authority (PSRA), and previously as Non-Executive Director and Chair of the Audit &amp; Risk Committee at Hazina Sacco Society Limited, I structure oversight frameworks that endure independent scrutiny.
+          </p>
+          <p className="text-sm md:text-base font-sans text-[#2D3748] dark:text-slate-300 leading-relaxed">
+            Across more than a decade of boardroom and executive service, I have steered public and cooperative institutions, aligned operational departments with the Public Financial Management (PFM) Act and IPSAS standards, and built consensus across government ministries, law enforcement, and regulated private operators.
+          </p>
+        </div>
 
-            <figure className="md:col-span-5 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src="/assets/aistudio/image_713c9b56.png"
-                  alt="Philip Leakey Okello addressing a board governance and regulatory policy committee in Nairobi"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top img-sharp"
-                />
-              </div>
-              <figcaption className="pt-3 text-xs font-serif italic text-[#4A5568] dark:text-slate-300 leading-relaxed">
-                Addressing Executive Board and Policy Oversight Committee deliberations in Nairobi.
-              </figcaption>
-            </figure>
-          </div>
-        )}
-
-        {/* Single-Column Cleanly Separated Editorial Narrative (Matches Biography Flow) */}
+        {/* Single-Column Cleanly Separated Editorial Subsections */}
         <div id="competencies" className="scroll-mt-32 space-y-8">
           {boardCompetencies.map((comp) => (
             <article key={comp.title} className="space-y-2.5">
