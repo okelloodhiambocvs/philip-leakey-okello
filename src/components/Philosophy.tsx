@@ -85,7 +85,7 @@ export default function Philosophy() {
         </p>
         <footer className="mt-5">
           <span className="block font-sans text-xs font-bold tracking-widest text-[#F26D00] uppercase">
-            Philip Leakey Okello, ACCA, IIAK
+            Philip Leakey Okello, IIAK
           </span>
           <span className="block text-xs font-sans text-[#062457]/70 dark:text-slate-300 mt-1">
             Director General / CEO, PSRA, Nairobi County, Kenya

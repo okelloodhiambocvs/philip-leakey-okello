@@ -19,7 +19,7 @@ export default function About({ mode = "home" }: AboutProps) {
       <div className="mb-6">
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#062457] dark:text-white tracking-tight text-balance">
           {mode === "full-bio"
-            ? "Biography of Philip Leakey Okello, ACCA, IIAK"
+            ? "Biography of Philip Leakey Okello, IIAK"
             : language === "sw"
             ? "Muhtasari wa Utendaji"
             : language === "fr"

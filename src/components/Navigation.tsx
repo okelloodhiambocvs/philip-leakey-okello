@@ -143,16 +143,16 @@ export default function Navigation({
             >
               <span className="h-14 md:h-16 overflow-hidden flex items-center justify-center dark:hidden">
                 <img
-                  src="/assets/aistudio/Philip_Okello_Executive_Brand_Logo_7b09498d.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK"
+                  src="/assets/aistudio/Philip_Okello_Corporate_Brand_Logo_c4712ade.png"
+                  alt="Philip Leakey Okello, IIAK"
                   referrerPolicy="no-referrer"
                   className="h-[5.5rem] md:h-[6.5rem] w-auto max-w-none object-contain mix-blend-multiply pointer-events-none select-none"
                 />
               </span>
               <span className="hidden dark:flex h-12 md:h-14 items-center justify-center">
                 <img
-                  src="/assets/aistudio/Philip_Okello_Governance_Brand_Banner_98a68d4e.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK"
+                  src="/assets/aistudio/Corporate_Growth_Governance_Logo_545856e6.png"
+                  alt="Philip Leakey Okello, IIAK"
                   referrerPolicy="no-referrer"
                   className="h-11 md:h-14 w-auto max-w-none object-contain pointer-events-none select-none"
                 />

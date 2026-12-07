@@ -62,7 +62,7 @@ export default function Governance() {
             &ldquo;Strong governance establishes immediate credibility in committees managing risk, auditing public resources, or guiding national institutional transitions.&rdquo;
           </p>
           <footer className="font-sans text-xs font-bold text-[#F26D00] tracking-widest uppercase mt-3">
-            Philip Leakey Okello, ACCA, IIAK
+            Philip Leakey Okello, IIAK
           </footer>
         </blockquote>
       </section>

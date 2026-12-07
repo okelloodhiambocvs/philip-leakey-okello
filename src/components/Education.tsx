@@ -20,7 +20,7 @@ export default function Education() {
             Grounded in international accounting standards, internal audit governance, and doctoral research in finance and strategic management.
           </p>
           <p className="text-sm md:text-base font-sans text-[#062457]/90 dark:text-slate-300 leading-relaxed">
-            Currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University after completing an MBA in Accounting (Moi University) and an honours BSc in Accounting and Business Management (Oxford Brookes University), combining ACCA and IIAK standing with specialized certification in IPSAS, the Public Financial Management (PFM) Act, and ISO 9001 Quality Management System internal auditing.
+            Currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University after completing an MBA in Accounting (Moi University) and an honours BSc in Accounting and Business Management (Oxford Brookes University), combining IIAK standing with specialized certification in IPSAS, the Public Financial Management (PFM) Act, and ISO 9001 Quality Management System internal auditing.
           </p>
         </div>
       </div>

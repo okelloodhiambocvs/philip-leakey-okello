@@ -38,7 +38,7 @@ const pageSeoMap: Record<PageId, { title: string; description: string }> = {
   home: {
     title: "Philip Leakey Okello | Director General & CEO, PSRA",
     description:
-      "Official executive profile of Philip Leakey Okello, ACCA, IIAK — Director General / CEO of PSRA, Governance Expert, and Public Policy Leader in Kenya.",
+      "Official executive profile of Philip Leakey Okello, IIAK — Director General / CEO of PSRA, Governance Expert, and Public Policy Leader in Kenya.",
   },
   biography: {
     title: "Biography – Philip Leakey Okello | Director General & CEO, PSRA",
@@ -51,9 +51,9 @@ const pageSeoMap: Record<PageId, { title: string; description: string }> = {
       "Board stewardship, Private Security Regulations 2024 implementation, IPSAS and PFM Act oversight, and policy publications by Philip Leakey Okello.",
   },
   credentials: {
-    title: "Credentials & Education – Philip Leakey Okello, ACCA, IIAK",
+    title: "Credentials & Education – Philip Leakey Okello, IIAK",
     description:
-      "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, ISO 9001 QMS, peer-reviewed finance research, and downloadable CV.",
+      "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), IIAK, ISO 9001 QMS, peer-reviewed finance research, and downloadable CV.",
   },
   gallery: {
     title: "Executive Gallery – Philip Leakey Okello",
@@ -225,8 +225,8 @@ export default function App() {
     {
       id: "credentials",
       kicker: "Qualifications",
-      title: "Academic Degrees, ACCA, IIAK & CV",
-      desc: "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, ISO 9001 QMS, IPSAS/PFM specialist, and downloadable Profile PDF.",
+      title: "Academic Degrees, IIAK & CV",
+      desc: "PhD Candidate & MBA (Moi University), BSc (Oxford Brookes), IIAK, ISO 9001 QMS, IPSAS/PFM specialist, and downloadable Profile PDF.",
       cta: "View Credentials",
       imageUrl: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__1__0d48cd21.jpeg",
       imageAlt: "Philip Leakey Okello seated in an executive boardroom committee session",
@@ -382,7 +382,7 @@ export default function App() {
           <div key="credentials-page">
             <PageBanner
               title="Credentials, Education & Certifications"
-              subtitle="PhD Candidate in Business Management (Finance) and MBA (Moi University), BSc (Oxford Brookes University), ACCA Certified, Member IIAK, QMS ISO 9001 & IPSAS/PFM specialist."
+              subtitle="PhD Candidate in Business Management (Finance) and MBA (Moi University), BSc (Oxford Brookes University), Member IIAK, QMS ISO 9001 & IPSAS/PFM specialist."
               bgImage="/assets/aistudio/WhatsApp_Image_2026-12-07_at_7.10.10_PM__3__6ab9c248.jpeg"
               onNavigateHome={() => handleNavigate("home")}
             />
@@ -537,8 +537,8 @@ export default function App() {
                 aria-label="Philip Leakey Okello Home"
               >
                 <img
-                  src="/assets/aistudio/Philip_Okello_Governance_Brand_Banner_98a68d4e.png"
-                  alt="Philip Leakey Okello, ACCA, IIAK"
+                  src="/assets/aistudio/Corporate_Growth_Governance_Logo_545856e6.png"
+                  alt="Philip Leakey Okello, IIAK"
                   referrerPolicy="no-referrer"
                   className="h-14 md:h-16 w-auto object-contain"
                 />

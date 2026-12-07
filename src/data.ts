@@ -56,10 +56,10 @@ export interface GalleryItem {
 
 export const profileIdentity = {
   fullName: "Philip Leakey Okello",
-  credentialsLine: "ACCA, IIAK",
-  displayNameWithCreds: "Philip Leakey Okello, ACCA, IIAK",
+  credentialsLine: "IIAK",
+  displayNameWithCreds: "Philip Leakey Okello, IIAK",
   headline: "Director General / CEO, Private Security Regulatory Authority (PSRA)",
-  tagline: "Strategy, Governance & Policy Leader, Public Sector & Finance Expert, ACCA Certified",
+  tagline: "Strategy, Governance & Policy Leader, Public Sector & Finance Expert",
   location: "Nairobi County, Kenya",
   linkedinUrl: "https://www.linkedin.com/in/phillip-leakey/",
   facebookUrl: "https://www.facebook.com/spartacus.jamach",
@@ -78,7 +78,7 @@ export const profileIdentity = {
 
 export const biographyNarrative = {
   intro:
-    "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining deep expertise in finance, regulatory compliance, and operational leadership, backed by ACCA and IIAK credentials and ongoing doctoral research in Business Management (Finance) at Moi University, I lead national policy reforms, strengthen governance frameworks, and deliver sustainable organizational impact across multi-billion-shilling portfolios.",
+    "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining deep expertise in finance, regulatory compliance, and operational leadership, backed by IIAK credentials and ongoing doctoral research in Business Management (Finance) at Moi University, I lead national policy reforms, strengthen governance frameworks, and deliver sustainable organizational impact across multi-billion-shilling portfolios.",
   fullBioParagraphs: [
     "Based in Nairobi County, Kenya, my career spans over a decade of public financial management, cooperative board stewardship, and national security regulation. Educated with an honours Bachelor of Science in Accounting and Business Management from Oxford Brookes University (2010 to 2014) and a Master of Business Administration in Accounting from Moi University (2017 to 2023), I am currently pursuing a Doctor of Philosophy in Business Administration and Management (Finance) at Moi University. Alongside executive leadership, I actively contribute to empirical finance scholarship, having co-authored the peer-reviewed journal study 'Liquidity Management Risks and Financial Performance of Tier-1 Savings and Credit Cooperatives (SACCOs) in Kenya' in the Journal of Finance, Accounting and Entrepreneurship (Vol. 3, No. 1, 2026).",
     "From April 2016 to February 2023, I served as a Non-Executive Director and Chair of the Audit and Risk Committee at Hazina Sacco Society Limited, guiding corporate governance, enterprise risk controls, and external audit execution for a leading financial cooperative overseeing significant member assets across 10 core branches. During this board tenure, we delivered structured multi-year cost reductions and earned regulatory benchmark recognition under SASRA.",
@@ -185,7 +185,7 @@ export const boardCompetencies: BoardCompetency[] = [
   {
     title: "Financial Oversight, IPSAS & PFM Compliance",
     description:
-      "As an ACCA-certified finance executive and Accounting Officer, I design integrated financial control frameworks anchored in the Public Financial Management (PFM) Act and international IPSAS standards. Through structured quarterly internal audits, expenditure variance controls, digital finance adoption, and multi-year fiscal planning, these frameworks eliminate audit exceptions and safeguard sustainable institutional operations.",
+      "As a finance executive and Accounting Officer, I design integrated financial control frameworks anchored in the Public Financial Management (PFM) Act and international IPSAS standards. Through structured quarterly internal audits, expenditure variance controls, digital finance adoption, and multi-year fiscal planning, these frameworks eliminate audit exceptions and safeguard sustainable institutional operations.",
     details: [],
   },
   {
@@ -262,7 +262,7 @@ export const publicationsArchive: PublicationItem[] = [
     id: "pub-2",
     title: "IPSAS & Public Financial Management (PFM) Act Compliance in Regulatory Authorities",
     type: "White Paper",
-    publisher: "ACCA & Public Sector Finance Forum",
+    publisher: "Public Sector Finance Forum",
     date: "2024",
     summary:
       "A practical governance guide for Accounting Officers and Audit Committees detailing internal control systems, multi-year fiscal planning, risk-based audits, and expenditure optimization across public budgets.",
@@ -302,12 +302,6 @@ export const educatorMemberships = {
     },
   ],
   memberships: [
-    {
-      title: "ACCA Certified Accountant (Association of Chartered Certified Accountants)",
-      organization:
-        "Global chartered accounting credential underpinning multi-billion-shilling financial oversight, IPSAS reporting, and PFM compliance.",
-      idNumber: "ACCA Certified, Financial & Strategic Leadership",
-    },
     {
       title: "Member, Institute of Internal Auditors Kenya (IIAK)",
       organization:
@@ -543,7 +537,7 @@ export const siteSearchIndex: SearchIndexItem[] = [
     id: "search-about",
     title: "About Philip Leakey Okello",
     category: "Home · About Us",
-    snippet: "Strategic executive leader and governance expert serving as Director General / CEO of PSRA with ACCA and IIAK credentials.",
+    snippet: "Strategic executive leader and governance expert serving as Director General / CEO of PSRA with IIAK credentials.",
     page: "home",
     anchor: "overview",
   },
@@ -605,9 +599,9 @@ export const siteSearchIndex: SearchIndexItem[] = [
   },
   {
     id: "search-credentials",
-    title: "Academic Credentials, ACCA, IIAK & Published Research",
+    title: "Academic Credentials, IIAK & Published Research",
     category: "About Us · Credentials",
-    snippet: "PhD Business Management (Finance) & MBA (Moi University), BSc (Oxford Brookes), ACCA, IIAK, QMS ISO 9001, and peer-reviewed JFAE journal publication on Tier-1 SACCO liquidity risk.",
+    snippet: "PhD Business Management (Finance) & MBA (Moi University), BSc (Oxford Brookes), IIAK, QMS ISO 9001, and peer-reviewed JFAE journal publication on Tier-1 SACCO liquidity risk.",
     page: "credentials",
     anchor: "credentials",
   },

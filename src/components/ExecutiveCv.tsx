@@ -75,13 +75,13 @@ export default function ExecutiveCv({ onClose }: ExecutiveCvProps) {
           <div className="border-b-2 border-[#062457] dark:border-white pb-8 mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
               <h1 className="font-serif text-3xl md:text-4xl font-extrabold text-[#062457] dark:text-white tracking-tight mb-2 uppercase">
-                Philip Leakey Okello, ACCA, IIAK
+                Philip Leakey Okello, IIAK
               </h1>
               <p className="text-sm font-serif font-bold text-[#F26D00] dark:text-[#FF851B] tracking-widest uppercase mb-1">
                 Director General / CEO, PSRA | Strategy, Governance &amp; Policy Leader
               </p>
               <p className="text-xs text-charcoal-wood/80 dark:text-slate-300 tracking-wider uppercase font-sans">
-                Public Sector &amp; Finance Expert • ACCA Certified • PhD Candidate (Finance)
+                Public Sector &amp; Finance Expert • PhD Candidate (Finance)
               </p>
             </div>
 
@@ -242,7 +242,7 @@ export default function ExecutiveCv({ onClose }: ExecutiveCvProps) {
           {/* Symmetrical Footnote */}
           <div className="mt-16 text-center border-t border-[#062457]/10 dark:border-white/10 pt-8">
             <span className="block text-[9px] font-mono text-[#062457]/80 dark:text-white/85 uppercase tracking-widest leading-normal mb-1 font-bold">
-              PHILIP LEAKEY OKELLO, ACCA, IIAK
+              PHILIP LEAKEY OKELLO, IIAK
             </span>
             <span className="block text-[8px] font-mono text-charcoal-wood dark:text-slate-300 uppercase mt-1 font-semibold">
               DIRECTOR GENERAL / CEO, PSRA • NAIROBI COUNTY, KENYA

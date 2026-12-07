@@ -11,7 +11,7 @@ import { createServer as createViteServer } from "vite";
 import PDFDocument from "pdfkit";
 
 // Explicitly retrieve raw biography, achievements, and timeline to avoid ES module client-only imports
-const biographyIntro = "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining ACCA and IIAK professional credentials with ongoing PhD research in Business Management (Finance) at Moi University, I drive policy reforms, strengthen governance frameworks, and oversee multi-billion-shilling operations with institutional accountability.";
+const biographyIntro = "I am Philip Leakey Okello, a strategic executive leader and governance expert with over a decade of experience steering financial management, policy development, and institutional transformation across regulated public and private sectors. Combining IIAK professional credentials with ongoing PhD research in Business Management (Finance) at Moi University, I drive policy reforms, strengthen governance frameworks, and oversee multi-billion-shilling operations with institutional accountability.";
 
 const biographyJourney = [
   {
@@ -372,7 +372,7 @@ ${text}`;
       doc.fillColor(colorNavy)
          .font("Times-Bold")
          .fontSize(24)
-         .text("PHILIP LEAKEY OKELLO, ACCA, IIAK", { characterSpacing: 1 });
+         .text("PHILIP LEAKEY OKELLO, IIAK", { characterSpacing: 1 });
 
       doc.moveDown(0.2);
       doc.fillColor(colorGold)
